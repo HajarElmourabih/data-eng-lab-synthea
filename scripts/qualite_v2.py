@@ -61,7 +61,10 @@ def main():
     files = [f.replace("\\", "/") for f in glob.glob("export_lakehouse/**/*.parquet", recursive=True)]
     driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
     con = duckdb.connect()
-    con.execute("PRAGMA memory_limit='1GB'")
+    con.execute("SET memory_limit='4GB'")
+    con.execute("SET temp_directory='duckdb_tmp'")
+    con.execute("SET threads=2")
+    con.execute("SET preserve_insertion_order=false")
     mesures, sautees = 0, []
     with driver.session() as s:
         tables = s.run("MATCH (t:LHTable {layer:'silver'}) RETURN t.name AS n, t.rows AS r ORDER BY n").data()
