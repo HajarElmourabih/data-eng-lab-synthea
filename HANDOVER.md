@@ -32,7 +32,7 @@
 - FHIR aplati sur 4 types sur 20 ; fhir_encounter.type_text vide ; dates FHIR en texte.
 - Relations decouvertes sur le brut puis verifiees sur Silver (verifier_liens_silver.py : 32/32 retrouvees).
 - Completude = comptage des null seulement.
-- Airflow et run_all.sh jamais executes de bout en bout.
+- DAG Airflow valide le 25/12/2026 ; run_all.sh jamais execute de bout en bout.
 - export_lakehouse/ contient d'anciens Parquet de patients et payers (avant correction du ZIP) :
   le fichier courant est celui dont ZIP est VARCHAR, sinon patients apparait en double (7078 lignes au lieu de 3539).
 
