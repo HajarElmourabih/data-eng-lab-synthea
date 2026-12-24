@@ -28,6 +28,7 @@ etape() {
 etape "1. Synchronisation Iceberg / Neo4j" $PY scripts/synchro_iceberg_neo4j.py --appliquer
 OBSOLETES=$(grep -c " OBSOLETE" "$LOG")
 etape "2. Valeurs manquantes"              $PY scripts/qualite_lakehouse.py
+etape "2b. Correctif patients/payers"      $PY scripts/qualite_fix_zip.py
 etape "3. Unicite, dates, negatifs"        $PY scripts/qualite_v2.py --appliquer
 etape "4. Chaines vides"                   $PY scripts/qualite_vides.py --appliquer
 etape "5. Valeurs de remplissage (N/A)"    $PY scripts/qualite_na.py --appliquer
