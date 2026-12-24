@@ -1,3 +1,4 @@
+
 import json, os, urllib.request
 from neo4j import GraphDatabase
 
@@ -38,9 +39,15 @@ with d.session() as s:
                     invalid += 1
                     lvl = None
                 items.append({"name": c, "lvl": lvl})
+
         s.run("UNWIND $items AS i MATCH (k:LHLakeColumn {id:$t + '.' + i.name}) "
-              "SET k.llm_niveau = i.lvl, k.llm_sensitive_v2 = i.lvl IN ['direct','quasi']", t=t["n"], items=items)
+              "WHERE coalesce(k.verrouille, false) = false "
+              "AND coalesce(k.llm_corrige, '') <> 'manuel' "
+              "SET k.llm_niveau = coalesce(i.lvl, k.llm_niveau), k.llm_sensitive_v2 = coalesce(i.lvl, k.llm_niveau) IN ['direct','quasi']",
+              t=t["n"], items=items)
+
         print(f"{t['n']:34s} ok")
+
     print("\n== COMPARAISON (reference provisoire niveau vs llm_niveau)")
     for r in s.run("MATCH (k:LHLakeColumn) RETURN k.niveau AS ref, k.llm_niveau AS llm, count(*) AS nb ORDER BY ref, llm"):
         print(f"ref={r['ref']:7s} llm={str(r['llm']):7s} {r['nb']}")

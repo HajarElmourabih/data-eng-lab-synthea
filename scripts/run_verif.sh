@@ -12,7 +12,7 @@ uv run --no-project --with boto3 python scripts/verifier_types.py | tail -2
 step "3. Controle global (MinIO, catalogue, Neo4j)"
 uv run --no-project --with boto3 --with neo4j python scripts/verif_globale.py 2>&1 | grep -E "ECART|BILAN"
 step "4. Liens verifies sur Silver"
-uv run --no-project --with neo4j --with duckdb python scripts/verifier_liens_silver.py 2>&1 | sed -n '/== COMPARAISON/,$p'
+uv run --no-project --with neo4j --with duckdb python scripts/verifier_liens_silver.py 2>&1 | tail -8
 step "5. Export du graphe"
 uv run --no-project --with neo4j python scripts/export_graph_full.py
 echo; echo "Etapes manuelles (lourdes) : Spark (spark_lakehouse_s3.py, corrections_lakehouse.py), LLM (concepts_llm.py, colonnes_llm_v2.py)"

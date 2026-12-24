@@ -41,7 +41,7 @@ print("== NEO4J")
 d = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
 with d.session() as s:
     q = lambda c: s.run(c).single()[0]
-    check("noeuds total", q("MATCH (n) RETURN count(n)"), 986)
+    check("noeuds hors PipelineRun", q("MATCH (n) WHERE NOT n:PipelineRun RETURN count(n)"), 986)
     check("relations total", q("MATCH ()-[r]->() RETURN count(r)"), 1475)
     check("LHDataset", q("MATCH (n:LHDataset) RETURN count(n)"), 38)
     check("LHColumn", q("MATCH (n:LHColumn) RETURN count(n)"), 429)

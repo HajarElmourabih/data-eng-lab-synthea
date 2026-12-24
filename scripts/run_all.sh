@@ -25,7 +25,9 @@ echo "== 4. Catalogue des metadonnees"
 FHIR_SAMPLE=0 uv run --no-project --with boto3 --with pydicom python scripts/catalog_minio.py
 
 echo "== 5. Graphe Neo4j (A COMPLETER : tes scripts de graphe)"
-# uv run --no-project --with neo4j python <chemin>/pipeline_graphe.py
+uv run --no-project --with boto3 --with pydicom python scripts/graphe_final.py > resultats.txt
+uv run --no-project --with boto3 --with neo4j python scripts/pipeline_graphe.py
+uv run --no-project --with neo4j python scripts/charger_doublons.py
 
 echo "== 6. Annotation LLM (Neo4j et Ollama doivent tourner, NEO4J_PASSWORD defini)"
 OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 uv run --no-project --with neo4j python scripts/annoter_llm.py
