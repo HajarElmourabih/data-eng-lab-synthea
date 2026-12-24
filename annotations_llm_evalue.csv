@@ -1,0 +1,39 @@
+﻿jeu;description;mots_cles;sensibles;colonnes_inventees;correct (oui/non)
+allergies.csv;Données de allergies synthétiques;"allergies; données; synthétiques";"PATIENT; ENCOUNTER";0;partiel
+careplans.csv;Catalogue des plans de soins pour les patients hospitalisés.;"plans de soins; patients; hospitales";"PATIENT; ENCOUNTER";0;non
+conditions.csv;Donnees de sante synthetiques pour un data lakehouse.;"sante; synthetiques; donnees";"PATIENT; ENCOUNTER";0;non
+devices.csv;Donnees de devices synthetiques pour un data lakehouse de donnees de sante.;"devices; sante; synthetiques";"PATIENT; ENCOUNTER";0;partiel
+dicom;Catalogue des données de sante synthetiques en format DICOM.;"dicom; donnees de sante; synthetiques";"StudyDescription; SeriesDescription";0;oui
+dna;Catalogue des données de DNA synthétiques.;"DNA; synthétiques; données";"INDEX; INDEX_PREFIX; CHROMOSOME; GENE";0;oui
+encounters.csv;Catalogue des données d'encounters de santé synthétiques.;"encounters; santé; synthétiques";"PATIENT; PROVIDER; PAYER";0;oui
+fhir/AllergyIntolerance;Catalogue des allergies et intolérances médicales;"allergie; intolérance; medicament";patient;0;oui
+fhir/CarePlan;Catalogue des plans de soins FHIR/CarePlan.;"CarePlan; FHIR; plans de soins";"id; subject; status";0;oui
+fhir/CareTeam;Catalogue des équipes de soins pour les patients synthétiques.;"CareTeam; FHIR; synthétiques";"id; subject; status";0;oui
+fhir/Claim;Catalogue des dossiers de facturation FHIR/Claim.;"dossiers de facturation; FHIR; Claim";"patient; provider";0;oui
+fhir/Condition;Catalogue des conditions médicales synthétiques.;"conditions; synthétiques; FHIR";verificationStatus;0;oui
+fhir/Device;Catalogue des appareils de santé synthétiques.;"appareils; santé; synthétiques";"expirationDate; manufactureDate";0;oui
+fhir/DiagnosticReport;Catalogue des diagnostic de santé synthétiques.;"diagnostic; santé; synthétique";"performer; subject";0;oui
+fhir/DocumentReference;Catalogue des documents de santé synthétiques.;"fhir; documentReference; synthétiques";content;0;partiel
+fhir/Encounter;Catalogue des données de FHIR/Encounter;"FHIR; Encounter; donnîs de sante; synthétiques";"id; identifier; subject; status";0;non
+fhir/ExplanationOfBenefit;Catalogue des explications d'avantages de soins FHIR.;"explication d'avantage; soins FHIR; catalogue";"patient; provider";0;oui
+fhir/ImagingStudy;Catalogue des études d'imagerie médicale.;"études d'imagerie; imagerie médicale; FHIR";"id; identifier; subject";0;oui
+fhir/Immunization;Catalogue des vaccinations synthétiques pour un data lakehouse de données de santé.;"vaccinations; synthétiques; data lakehouse; données de santé";"occurrenceDateTime; patient; vaccineCode";0;oui
+fhir/Media;Catalogue des données de santé synthétiques stockées dans un data lakehouse.;"donnees de santé; synthétiques; data lakehouse";"id; subject; status";0;non
+fhir/Medication;Catalogue des médicaments prescrits par un système de santé.;"medicaments; prescription; système de santé";code;0;partiel
+fhir/MedicationAdministration;Catalogue des administrations de médicaments synthétiques.;"medicaments; administrations; synthétiques";"effectiveDateTime; reasonReference";0;oui
+fhir/MedicationRequest;Catalogue des médications prescrites pour des patients synthétiques.;"medicationRequest; fhir; synthétique";"medicationCodeableConcept; reasonReference";0;oui
+fhir/Observation;Catalogue des observations de santé synthétiques.;"observation; santé; synthétique";"effectiveDateTime; status";0;oui
+fhir/Patient;Catalogue des informations de santé d'un patient synthétique.;"patient; santé; information";"deceasedDateTime; gender";0;oui
+fhir/Procedure;Catalogue des procédures médicales enregistrées dans un data lakehouse de données de santé synthétiques.;"procédures; données de santé; synthétiques";subject;0;oui
+fhir/Provenance;Catalogue des provenances de données FHIR/Provenance.;"provenance; fhir; provenance";"agent; id";0;non
+imaging_studies.csv;Catalogue des études d'imagerie médicale.;"études d'imagerie; imagerie médicale; études de santé";"PATIENT; ENCOUNTER";0;oui
+immunizations.csv;Donnees d'immunisations synthetiques.;"immunisations; donnees; synthetiques";"PATIENT; ENCOUNTER";0;oui
+medications.csv;Catalogue des médicaments dispensés à des patients;"médicaments; dispense; patient";"PATIENT; DISPENSES; TOTALCOST";0;oui
+observations.csv;Donnees de sante synthetiques pour un data lakehouse;"sante; synthetiques; donnees";"PATIENT; ENCOUNTER";0;non
+organizations.csv;Catalogue des organisations de santé synthétiques.;"organisations; santé; synthétiques";PHONE;0;oui
+patients.csv;Catalogue des données patients synthétiques.;"patients; données; synthétiques";SSN;0;oui
+payer_transitions.csv;Catalogue des transitions de paiement pour les patients.;"paiement; patient; transition";PATIENT;0;non
+payers.csv;Catalogue des informations sur les payeurs de santé.;"payers; donnees de santé; synthetiques";PHONE;0;oui
+procedures.csv;Catalogue des procédures médicales;"procédures; médical; catalogue";"PATIENT; ENCOUNTER";0;oui
+providers.csv;Catalogue des fournisseurs de services de santé.;"fournisseurs; services; santé";"LAT; LON";0;oui
+supplies.csv;Données de produits de santé synthétiques;"donnees; sante; synthetiques";"PATIENT; ENCOUNTER";0;partiel

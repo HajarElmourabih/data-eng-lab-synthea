@@ -7,6 +7,10 @@ TARGETS = ["patients", "encounters", "organizations", "providers", "payers"]
 SEUIL = 0.95
 files = [f.replace("\\", "/") for f in glob.glob("export_lakehouse/**/*.parquet", recursive=True)]
 con = duckdb.connect()
+con.execute("PRAGMA memory_limit='1GB'")
+con.execute("PRAGMA threads=2")
+con.execute("PRAGMA memory_limit='1GB'")
+con.execute("PRAGMA threads=2")
 
 
 def table_files(n):
