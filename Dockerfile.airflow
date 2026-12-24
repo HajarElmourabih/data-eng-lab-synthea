@@ -1,4 +1,6 @@
 FROM apache/airflow:3.0.6
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jre-headless procps
 USER airflow
-RUN pip install --no-cache-dir apache-airflow-providers-docker
+RUN pip install --no-cache-dir apache-airflow-providers-docker pyspark==3.5.3
 USER root

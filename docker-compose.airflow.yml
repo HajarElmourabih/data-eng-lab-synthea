@@ -11,11 +11,15 @@ services:
     ports:
       - "8085:8080"
     environment:
+      MINIO_ENDPOINT: "http://host.docker.internal:${MINIO_PORT:-63020}"
+      MINIO_ACCESS_KEY: "${MINIO_ICEBERG_ACCESS_KEY}"
+      MINIO_SECRET_KEY: "${MINIO_ICEBERG_SECRET_KEY}"
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
       AIRFLOW__CORE__EXECUTOR: "LocalExecutor"
-      SYNTHEA_HOST_PROJECT: "C:/Users/ok/Documents/data-eng-lab"
+      SYNTHEA_HOST_PROJECT: "C:/Users/pc/Documents/data-eng-lab-synthea"
     volumes:
       - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
       - airflow-home:/opt/airflow
       - /var/run/docker.sock:/var/run/docker.sock
 

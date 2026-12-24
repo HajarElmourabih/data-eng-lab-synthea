@@ -1,15 +1,16 @@
-# Reprise du projet (24/12/2026)
+# Reprise du projet (25/12/2026)
 
 ## Fait
 - Controle global : 22/22.
 - run_pipeline.sh : etapes 1, 2, 2b, 4, 5 et controles OK.
+- Etape 3 (qualite_v2.py) : corrigee (memoire DuckDB), resultats ecrits dans Neo4j.
+- DAG Airflow : valide, 5 taches en succes (execution test_complet_1).
+  Demarrage : docker compose --env-file infra/.env -f docker-compose.airflow.yml up -d --build
 
 ## Reste a faire
-1. Etape 3 (qualite_v2.py) : echec par manque de memoire (DuckDB). Relancer sur une machine avec de la place.
-2. DAG Airflow : present mais non valide (spark-submit absent du conteneur, scripts non montes).
-3. Fusionner travail-final dans main.
-4. README, rapport, presentation.
-5. Faire valider les colonnes sensibles par l'encadrant.
+1. Fusionner travail-final dans main.
+2. README, rapport, presentation.
+3. Faire valider les colonnes sensibles par l'encadrant.
 
 ## Attention
 - Ne jamais committer infra/.env ni de mot de passe.
