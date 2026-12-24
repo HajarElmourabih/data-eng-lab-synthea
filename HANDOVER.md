@@ -6,7 +6,7 @@
 - Corrections : Gold DNA, 4 tables FHIR aplaties (Patient, Condition, Observation, Encounter),
   ZIP corrige en texte (patients, payers), versionnement Iceberg demontre sur demo.versions.
 - Catalogue : data/metadata/synthea_metadata.json (38 jeux du brut) et schemas_lakehouse.csv (30 tables, 241 colonnes).
-- Graphe Neo4j : 986 noeuds, 1382 relations (data/graph_full.json).
+- Graphe Neo4j : 986 noeuds, 1475 relations (data/graph_full.json).
   Brut : LHDataset 38, LHColumn 429, LHFile 235, LHFormat 4, LHDuplicateGroup 4.
   Lakehouse : LHTable 29, LHLakeColumn 239, Concept 8.
   Relations : 45 DISCOVERED_REFERENCE (rappel 20/22, precision 20/20), DERIVED_FROM (lignage brut -> Silver -> Gold),
@@ -40,7 +40,7 @@
 1. MinIO (Docker), buckets landing et lakehouse.
 2. Bronze : zip Drive ou scripts/transfer_synthea_to_minio.py.
 3. Silver et Gold : uv run --no-project --with boto3 python scripts/lakehouse_io.py import
-4. Graphe : export NEO4J_PASSWORD='...' puis scripts/import_graph_full.py (986 noeuds, 1382 relations).
+4. Graphe : export NEO4J_PASSWORD='...' puis scripts/import_graph_full.py (986 noeuds, 1475 relations).
 5. LLM (optionnel) : ollama pull llama3.2 ; annoter_llm.py, concepts_llm.py, colonnes_llm_v2.py.
 6. Controle : scripts/verif_globale.py.
 

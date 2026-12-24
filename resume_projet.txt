@@ -1,0 +1,1926 @@
+
+==============================================================================
+1. GIT
+==============================================================================
+* llm-lakehouse
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/llm-lakehouse
+  remotes/origin/main
+  remotes/origin/wissal-llm
+d5e51f2 HANDOVER : notes relues
+7418591 Notes des 38 descriptions relues (v1 79 %, v2 66 %)
+5659ca5 HANDOVER : qualite v2
+f429aec Qualite v2 : correction patients et payers (Parquet courant), mesures appliquees
+70056bd Ignore le depot imbrique data-eng-lab-synthea
+cb266a7 Qualite v2 : unicite, doublons, dates incoherentes, valeurs negatives
+219b461 Merge remote-tracking branch 'origin/llm-lakehouse' into llm-lakehouse
+2762d98 Ajoute run_llm.sh et met a jour .gitignore
+009e109 Lakehouse, graphe (986 noeuds, 1382 relations), concepts et colonnes par LLM, verifications
+dde3223 HANDOVER: ajout concepts et sensibilite des colonnes
+7aed7e5 LLM : concept patients, graphe a jour (986 noeuds, 1382 relations)
+4eb7c56 Retire le depot imbrique data-eng-lab-synthea
+b7792b1 Retire le depot imbrique data-eng-lab-synthea
+89bbdd4 Graphe lakehouse (tables, concepts, qualite, lignage), concepts LLM, corrections ZIP/FHIR/versionnement, export a jour
+2bfefdd Graphe lakehouse (tables, concepts, qualite, lignage), concepts LLM, corrections ZIP/FHIR/versionnement, export a jour
+4272b65 Scripts du lakehouse : corrections, verifications, qualite, concepts
+6be067d Fin de la partie LLM : notation, bilan, documentation
+eee85c8 Annotation LLM des 239 colonnes du lakehouse
+81302f0 Annotation LLM des colonnes du lakehouse, export a jour
+30128a3 Annotation LLM des 29 tables du lakehouse, export a jour
+61358d7 Travail LLM de Wissal (annotations colonnes, essais concepts) et chargement dans le graphe
+2625382 Evaluation de l'annotation LLM (notes brouillon, scripts)
+e77146b Lakehouse complet : tables Iceberg exportees, Airflow, scripts
+cfa0b06 Lakehouse complet : tables Iceberg exportees, Airflow, scripts
+2341b18 Pipeline metadonnees, graphe et annotations LLM
+--- status ---
+?? scripts/resume_projet.py
+
+==============================================================================
+2. FICHIERS (sans export_lakehouse ni .git)
+==============================================================================
+.\.gitignore  (110 octets)
+.\Dockerfile.airflow  (116 octets)
+.\HANDOVER.md  (4744 octets)
+.\annotations_colonnes.csv  (58993 octets)
+.\annotations_colonnes_lakehouse.csv  (40645 octets)
+.\annotations_concepts.csv  (3576 octets)
+.\annotations_concepts_v2.csv  (2582 octets)
+.\annotations_concepts_v3.csv  (162 octets)
+.\annotations_ctx.csv  (7931 octets)
+.\annotations_eval.csv  (10374 octets)
+.\annotations_gold_v2.csv  (5306 octets)
+.\annotations_gold_v2.sauvegarde.csv  (5150 octets)
+.\annotations_llm.csv  (5271 octets)
+.\annotations_llm_v1.csv  (6040 octets)
+.\annotations_llm_wissal_relance.csv  (5300 octets)
+.\annotations_tables_lakehouse.csv  (6832 octets)
+.\annotations_tables_lakehouse.sauvegarde.csv  (6789 octets)
+.\annotations_tables_lakehouse.sauvegarde2.csv  (6832 octets)
+.\colonnes.cypher  (20865 octets)
+.\docker-compose.airflow.yml  (606 octets)
+.\echantillon_colonnes_notation.avant_correction.csv  (5172 octets)
+.\echantillon_colonnes_notation.csv  (5169 octets)
+.\echantillon_colonnes_notation.sauvegarde.csv  (5052 octets)
+.\echantillon_notation.csv  (5110 octets)
+.\liens.cypher  (5012 octets)
+.\notation_lakehouse.xlsx  (11863 octets)
+.\notation_wissal_vierge.csv  (7101 octets)
+.\schemas_lakehouse.csv  (9006 octets)
+.\dags\synthea_lakehouse_pipeline.py  (1729 octets)
+.\data\graph_full.json  (657453 octets)
+.\data\metadata\synthea_metadata.csv  (23519 octets)
+.\data\metadata\synthea_metadata.json  (60786 octets)
+.\scripts\afficher_eval.py  (194 octets)
+.\scripts\ajouter_gold_dna.py  (1451 octets)
+.\scripts\ajouter_lakehouse_graphe.py  (2960 octets)
+.\scripts\annotate_metadata.py  (2731 octets)
+.\scripts\annoter_colonnes.py  (2666 octets)
+.\scripts\annoter_colonnes_lakehouse.py  (3895 octets)
+.\scripts\annoter_concepts_v1_libres.py  (3785 octets)
+.\scripts\annoter_concepts_v2.py  (3767 octets)
+.\scripts\annoter_concepts_v3_oui_non.py  (4874 octets)
+.\scripts\annoter_contexte.py  (2827 octets)
+.\scripts\annoter_llm.py  (3004 octets)
+.\scripts\annoter_llm_v1.py  (3029 octets)
+.\scripts\annoter_tables_lakehouse.py  (5056 octets)
+.\scripts\appliquer_notes.py  (2244 octets)
+.\scripts\catalog_minio.py  (5296 octets)
+.\scripts\charger_annotations_wissal.py  (2241 octets)
+.\scripts\charger_doublons.py  (930 octets)
+.\scripts\colonnes_llm.py  (2071 octets)
+.\scripts\colonnes_llm_v2.py  (2772 octets)
+.\scripts\concepts_lakehouse.py  (1615 octets)
+.\scripts\concepts_llm.py  (3434 octets)
+.\scripts\concepts_llm_patients.py  (1489 octets)
+.\scripts\corrections_lakehouse.py  (6279 octets)
+.\scripts\evaluer_llm.py  (2675 octets)
+.\scripts\export_graph_full.py  (735 octets)
+.\scripts\extract_metadata.py  (3241 octets)
+.\scripts\find_links.py  (1353 octets)
+.\scripts\finir_llm_lakehouse.py  (11533 octets)
+.\scripts\graphe_final.py  (5150 octets)
+.\scripts\import_graph_full.py  (1768 octets)
+.\scripts\inspecter_fhir.py  (1629 octets)
+.\scripts\inventory_minio.py  (1653 octets)
+.\scripts\lakehouse_io.py  (1475 octets)
+.\scripts\list_minio_csv.py  (1096 octets)
+.\scripts\load_neo4j.py  (1287 octets)
+.\scripts\mini_lakehouse.py  (4282 octets)
+.\scripts\normaliser_notes.py  (1265 octets)
+.\scripts\noter_interactif.py  (3408 octets)
+.\scripts\pipeline_graphe.py  (2612 octets)
+.\scripts\qualite_fix_zip.py  (1532 octets)
+.\scripts\qualite_lakehouse.py  (1835 octets)
+.\scripts\qualite_v2.py  (5798 octets)
+.\scripts\reduce_landing.py  (1459 octets)
+.\scripts\resume_projet.py  (7243 octets)
+.\scripts\run_all.sh  (1691 octets)
+.\scripts\run_llm.sh  (2079 octets)
+.\scripts\run_verif.sh  (1122 octets)
+.\scripts\show_catalog.py  (621 octets)
+.\scripts\spark_lakehouse.py  (2770 octets)
+.\scripts\spark_lakehouse_s3.py  (4056 octets)
+.\scripts\stage_dicom.py  (1698 octets)
+.\scripts\transfer_synthea_to_minio.py  (5762 octets)
+.\scripts\verif_globale.py  (3200 octets)
+.\scripts\verifier_bronze_aws.py  (2142 octets)
+.\scripts\verifier_liens_silver.py  (3143 octets)
+.\scripts\verifier_silver_live.py  (3043 octets)
+.\scripts\verifier_types.py  (1954 octets)
+.\scripts\verifier_types_complet.py  (2400 octets)
+.\scripts\verifier_zip.py  (1428 octets)
+.\scripts\verify_counts.py  (2224 octets)
+.\scripts\verify_gold.py  (2247 octets)
+.\scripts\verify_lakehouse.py  (1514 octets)
+
+==============================================================================
+3. SCRIPTS : 14 premieres lignes de chacun
+==============================================================================
+
+--- dags\synthea_lakehouse_pipeline.py (45 lignes) ---
+  """
+  DAG unique : controle Bronze -> Silver -> Iceberg -> Gold -> validation.
+  Le mode d'execution Spark est configurable : par defaut spark-submit en local[*].
+  A adapter via les variables d'env du conteneur Airflow :
+      SPARK_SUBMIT_CMD   (spark-submit --master local[*])
+      SPARK_PACKAGES     (voir ci-dessous, a aligner sur la version Spark reelle)
+      PIPELINE_SCRIPT    (/opt/airflow/scripts/lakehouse_pipeline.py)
+  """
+  import os
+  from datetime import datetime, timedelta
+  
+  from airflow import DAG
+  from airflow.operators.bash import BashOperator
+  
+  ... (31 lignes de plus)
+
+--- scripts\afficher_eval.py (3 lignes) ---
+  import csv
+  for r in csv.DictReader(open("annotations_eval.csv", encoding="utf-8-sig"), delimiter=";"):
+      print(r["jeu"], "|", r["colonnes"][:90], "| V1:", r["desc_v1"], "| V2:", r["desc_v2"])
+
+--- scripts\ajouter_gold_dna.py (26 lignes) ---
+  import os
+  from pyspark.sql import SparkSession, functions as F
+  
+  EP, KEY, SECRET = os.environ["MINIO_ENDPOINT"], os.environ["MINIO_KEY"], os.environ["MINIO_SECRET"]
+  spark = (SparkSession.builder.appName("gold_dna")
+      .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+      .config("spark.sql.catalog.lake", "org.apache.iceberg.spark.SparkCatalog")
+      .config("spark.sql.catalog.lake.type", "hadoop")
+      .config("spark.sql.catalog.lake.warehouse", "s3a://lakehouse/lake/warehouse")
+      .config("spark.hadoop.fs.s3a.endpoint", EP)
+      .config("spark.hadoop.fs.s3a.access.key", KEY)
+      .config("spark.hadoop.fs.s3a.secret.key", SECRET)
+      .config("spark.hadoop.fs.s3a.path.style.access", "true")
+      .config("spark.hadoop.fs.s3a.connection.ssl.enabled", "false")
+  ... (12 lignes de plus)
+
+--- scripts\ajouter_lakehouse_graphe.py (61 lignes) ---
+  import csv, os
+  from collections import OrderedDict
+  from neo4j import GraphDatabase
+  
+  driver = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
+                                auth=(os.getenv("NEO4J_USER", "neo4j"), os.environ["NEO4J_PASSWORD"]))
+  rows = [r for r in csv.DictReader(open("schemas_lakehouse.csv", encoding="utf-8"))
+          if not r["table"].startswith("demo.")]
+  tables = OrderedDict()
+  for r in rows:
+      tables.setdefault(r["table"], []).append({"name": r["colonne"], "type": r["type"]})
+  
+  GOLD_FROM = {
+      "gold.patients_par_genre": "synthea.patients",
+  ... (47 lignes de plus)
+
+--- scripts\annotate_metadata.py (77 lignes) ---
+  """Etape 2 : annotation semantique par LLM.
+  
+  Entree : data/metadata/synthea_metadata.json (etape 1)
+  Sortie : data/metadata/synthea_metadata_enriched.json
+  
+  Le LLM ne recoit QUE : nom de table, noms de colonnes, types, nb de lignes,
+  indices de references. Jamais de lignes de patients.
+  
+  Necessite la variable ANTHROPIC_API_KEY.
+  """
+  import json
+  import os
+  import re
+  import sys
+  ... (63 lignes de plus)
+
+--- scripts\annoter_colonnes.py (49 lignes) ---
+  ﻿import csv, json, os, sys, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else 10000
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  SCHEMA = {"type": "object",
+            "properties": {"description": {"type": "string"}, "sensible": {"type": "boolean"}},
+            "required": ["description", "sensible"]}
+  
+  def ask(prompt):
+      body = json.dumps({"model": MODEL, "prompt": prompt, "format": SCHEMA, "stream": False,
+                         "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+      req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+  ... (35 lignes de plus)
+
+--- scripts\annoter_colonnes_lakehouse.py (82 lignes) ---
+  """Annotation LLM des colonnes des tables du lakehouse (LHLakeColumn).
+  
+  Pour chaque colonne, le LLM recoit : la table, sa couche, son nombre de lignes,
+  la colonne, son type Iceberg, et la description de la table (deja annotee).
+  Il ecrit sur le noeud : llm_description, llm_sensitive, llm_model, llm_source.
+  Un CSV est ecrit pour la notation a la main.
+  
+  Usage (Ollama et Neo4j demarres, NEO4J_PASSWORD defini) :
+      uv run --with neo4j python scripts/annoter_colonnes_lakehouse.py 5    # essai sur 5 colonnes
+      uv run --with neo4j python scripts/annoter_colonnes_lakehouse.py      # toutes
+  Le script ignore les colonnes deja annotees : on peut le relancer.
+  """
+  import csv, json, os, sys, urllib.request
+  from neo4j import GraphDatabase
+  ... (68 lignes de plus)
+
+--- scripts\annoter_concepts_v1_libres.py (69 lignes) ---
+  ﻿import csv, json, os, sys, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+  DOMAINS = ["clinique", "administratif", "facturation", "imagerie", "genomique", "referentiel"]
+  GENERIC = {"patient", "patients", "santé", "sante", "donnée", "donnee", "données", "donnees",
+             "code", "id", "date", "start", "stop"}
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  SCHEMA = {"type": "object",
+            "properties": {"domaine": {"type": "string", "enum": DOMAINS},
+                           "concepts": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 4}},
+            "required": ["domaine", "concepts"]}
+  
+  ... (55 lignes de plus)
+
+--- scripts\annoter_concepts_v2.py (62 lignes) ---
+  ﻿import csv, json, os, sys, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+  DOMAINS = ["clinique", "administratif", "facturation", "imagerie", "genomique"]
+  CONCEPTS = ["allergie", "diagnostic", "medicament", "vaccination", "intervention", "plan de soins",
+              "observation", "rencontre", "facturation", "assurance", "identite patient",
+              "professionnel de sante", "organisation", "imagerie medicale", "genetique",
+              "dispositif medical", "fournitures"]
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  SCHEMA = {"type": "object",
+            "properties": {"domaine": {"type": "string", "enum": DOMAINS},
+                           "concepts": {"type": "array", "items": {"type": "string", "enum": CONCEPTS},
+  ... (48 lignes de plus)
+
+--- scripts\annoter_concepts_v3_oui_non.py (93 lignes) ---
+  import csv, json, os, sys, urllib.request
+  from collections import Counter
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  args = [a for a in sys.argv[1:] if not a.startswith("--")]
+  LIMIT = int(args[0]) if args else 100
+  WRITE_NEO4J = "--neo4j" in sys.argv
+  
+  # Memes listes que la v2, avec une courte definition par element
+  DOMAINS = {
+      "clinique": "soins, diagnostics, medicaments, vaccins, observations de patients",
+      "administratif": "organisations, professionnels de sante, rencontres",
+      "facturation": "couts, paiements, assureurs, remboursements",
+  ... (79 lignes de plus)
+
+--- scripts\annoter_contexte.py (49 lignes) ---
+  ﻿import csv, json, os, sys, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  DS = sys.argv[1] if len(sys.argv) > 1 else "patients.csv"
+  REF = {"SSN","DRIVERS","PASSPORT","FIRST","LAST","MAIDEN","ADDRESS","BIRTHDATE","CITY","STATE",
+         "COUNTY","ZIP","LAT","LON","BIRTHPLACE","RACE","ETHNICITY","GENDER","MARITAL","DEATHDATE"}
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  SCHEMA = {"type": "object",
+            "properties": {"raisonnement": {"type": "string"}, "sensible": {"type": "boolean"}},
+            "required": ["raisonnement", "sensible"]}
+  
+  def ask(prompt):
+      body = json.dumps({"model": MODEL, "prompt": prompt, "format": SCHEMA, "stream": False,
+  ... (35 lignes de plus)
+
+--- scripts\annoter_llm.py (58 lignes) ---
+  import csv, json, os, sys, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  
+  EXAMPLE = ('{"description": "Catalogue des produits vendus par une boutique en ligne.", '
+             '"mots_cles": ["produits", "boutique", "catalogue"], "colonnes_sensibles": ["EMAIL"]}')
+  
+  def ask(prompt):
+      body = json.dumps({"model": MODEL, "prompt": prompt, "format": "json", "stream": False,
+                         "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+      req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+  ... (44 lignes de plus)
+
+--- scripts\annoter_llm_v1.py (58 lignes) ---
+  import csv, json, os, sys, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  
+  EXAMPLE = ('{"description": "Liste des medicaments prescrits aux patients lors de leurs consultations.", '
+             '"mots_cles": ["medicaments", "prescription", "patients"], "colonnes_sensibles": ["PATIENT"]}')
+  
+  def ask(prompt):
+      body = json.dumps({"model": MODEL, "prompt": prompt, "format": "json", "stream": False,
+                         "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+      req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+  ... (44 lignes de plus)
+
+--- scripts\annoter_tables_lakehouse.py (100 lignes) ---
+  """Annotation LLM des tables du lakehouse (LHTable : Silver et Gold).
+  
+  Pour chaque table, le LLM recoit : son nom, sa couche, son nombre de lignes,
+  ses colonnes avec leur type, et la source dont elle vient (DERIVED_FROM).
+  Il ecrit sur le noeud : llm_description, llm_keywords, llm_model, llm_source.
+  Un CSV est ecrit pour la notation a la main.
+  
+  Usage (Ollama et Neo4j demarres, NEO4J_PASSWORD defini) :
+      uv run --with neo4j python scripts/annoter_tables_lakehouse.py 3     # essai sur 3 tables
+      uv run --with neo4j python scripts/annoter_tables_lakehouse.py       # toutes les tables
+  Le script ignore les tables deja annotees : on peut le relancer.
+  """
+  import csv, json, os, sys, urllib.request
+  from neo4j import GraphDatabase
+  ... (86 lignes de plus)
+
+--- scripts\appliquer_notes.py (35 lignes) ---
+  import csv
+  from pathlib import Path
+  
+  EVAL = Path(__file__).resolve().parent.parent / "annotations_eval.csv"
+  NOTES = {  # jeu: (v1, v2)
+      "allergies.csv": ("oui", "oui"), "careplans.csv": ("oui", "partiel"), "conditions.csv": ("oui", "partiel"),
+      "devices.csv": ("oui", "oui"), "dicom": ("non", "oui"), "dna": ("partiel", "oui"),
+      "encounters.csv": ("oui", "oui"), "fhir/AllergyIntolerance": ("oui", "oui"), "fhir/CarePlan": ("partiel", "oui"),
+      "fhir/CareTeam": ("oui", "oui"), "fhir/Claim": ("partiel", "oui"), "fhir/Condition": ("oui", "oui"),
+      "fhir/Device": ("oui", "oui"), "fhir/DiagnosticReport": ("partiel", "partiel"),
+      "fhir/DocumentReference": ("partiel", "oui"), "fhir/Encounter": ("oui", "partiel"),
+      "fhir/ExplanationOfBenefit": ("oui", "oui"), "fhir/ImagingStudy": ("oui", "oui"),
+      "fhir/Immunization": ("oui", "oui"), "fhir/Media": ("oui", "partiel"), "fhir/Medication": ("partiel", "partiel"),
+      "fhir/MedicationAdministration": ("oui", "oui"), "fhir/MedicationRequest": ("oui", "oui"),
+  ... (21 lignes de plus)
+
+--- scripts\catalog_minio.py (103 lignes) ---
+  import csv, io, json, os, re
+  from collections import Counter, defaultdict
+  from datetime import datetime, timezone
+  from pathlib import Path
+  import boto3, pydicom
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  OUT = ROOT / "data" / "metadata"
+  OUT.mkdir(parents=True, exist_ok=True)
+  FHIR_SAMPLE = int(os.getenv("FHIR_SAMPLE", "40"))  # 0 = tous les fichiers
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+  ... (89 lignes de plus)
+
+--- scripts\charger_annotations_wissal.py (52 lignes) ---
+  """Charge les annotations de colonnes faites par Wissal (CSV) dans le graphe Neo4j.
+  
+  Par defaut : ESSAI, rien n'est ecrit. Ajouter --appliquer pour ecrire.
+  Usage :
+      export NEO4J_PASSWORD='...'            # jamais ecrit dans le code
+      python scripts/charger_annotations_wissal.py                 # essai
+      python scripts/charger_annotations_wissal.py --appliquer     # ecriture
+  """
+  import csv, os, sys
+  from neo4j import GraphDatabase
+  
+  FICHIER = "annotations_colonnes.csv"   # colonnes: jeu;colonne;description;sensible;correct
+  APPLIQUER = "--appliquer" in sys.argv
+  
+  ... (38 lignes de plus)
+
+--- scripts\charger_doublons.py (18 lignes) ---
+  import ast, os
+  from pathlib import Path
+  from neo4j import GraphDatabase
+  
+  lines = Path("resultats.txt").read_text(encoding="utf-8").splitlines()
+  groups = [ast.literal_eval(l[2:]) for l in lines if l.startswith("- [")]
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  with driver.session() as s:
+      for i, files in enumerate(groups, 1):
+          s.run("""MERGE (g:LHDuplicateGroup {id:$id}) SET g.size=size($files)
+                   WITH g UNWIND $files AS k
+                   MERGE (f:LHFile {key:k}) SET f.name=split(k,'/')[-1]
+                   MERGE (f)-[:IN_DUPLICATE_GROUP]->(g)
+                   WITH f, split(k,'/')[1] AS kind
+  ... (4 lignes de plus)
+
+--- scripts\colonnes_llm.py (36 lignes) ---
+  import json, os, re, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  RULE = re.compile(r"(SSN|DRIVERS|PASSPORT|FIRST|LAST|MAIDEN|ADDRESS|BIRTHDATE|ZIP|LAT|LON|PHONE|EMAIL)", re.I)
+  
+  def ask(prompt):
+      body = json.dumps({"model": MODEL, "prompt": prompt, "format": "json", "stream": False,
+                         "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+      req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+      with urllib.request.urlopen(req, timeout=600) as r:
+          return json.loads(json.loads(r.read())["response"])
+  
+  d = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  ... (22 lignes de plus)
+
+--- scripts\colonnes_llm_v2.py (48 lignes) ---
+  import json, os, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  NIVEAUX = ["direct", "quasi", "cle", "non"]
+  DEFS = ("- direct : identifie une personne a lui seul (nom, prenom, numero de securite sociale, permis, passeport, telephone, email)\n"
+          "- quasi : identifie une personne en le croisant avec d'autres infos (date de naissance, adresse, code postal, ville, GPS)\n"
+          "- cle : identifiant technique qui relie des tables (PATIENT, Id, ENCOUNTER, ...)\n"
+          "- non : tout le reste (descriptions medicales, codes, montants, dates de soins, caracteristiques techniques)")
+  
+  def ask(prompt):
+      body = json.dumps({"model": MODEL, "prompt": prompt, "format": "json", "stream": False,
+                         "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+      req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+  ... (34 lignes de plus)
+
+--- scripts\concepts_lakehouse.py (27 lignes) ---
+  import os
+  from neo4j import GraphDatabase
+  
+  CONCEPTS = {
+      "Demographie": ["patients", "fhir_patient"],
+      "Soins cliniques": ["encounters", "conditions", "procedures", "observations", "allergies", "careplans",
+                          "immunizations", "devices", "fhir_condition", "fhir_observation", "fhir_encounter",
+                          "patients_par_genre", "encounters_par_classe", "top_conditions"],
+      "Medicaments": ["medications", "supplies"],
+      "Facturation et assurance": ["payers", "payer_transitions"],
+      "Organisation": ["organizations", "providers"],
+      "Genomique": ["dna_variants", "dna_par_gravite"],
+      "Imagerie": ["imaging_studies", "dicom_metadata", "dicom_par_modalite"],
+      "Donnees brutes FHIR": ["fhir_resources", "fhir_par_type"],
+  ... (13 lignes de plus)
+
+--- scripts\concepts_llm.py (70 lignes) ---
+  import json, os, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  HINTS = {
+      "Demographie": "informations sur les personnes (sexe, naissance, adresse)",
+      "Soins cliniques": "consultations, diagnostics, observations, procedures, allergies, plans de soins",
+      "Medicaments": "medicaments, prescriptions, fournitures medicales",
+      "Facturation et assurance": "payeurs, assurances, couverture, couts de prise en charge",
+      "Organisation": "hopitaux, organisations et professionnels de sante",
+      "Genomique": "variants genetiques, ADN",
+      "Imagerie": "images medicales, etudes d'imagerie, DICOM",
+      "Donnees brutes FHIR": "ressources FHIR en JSON, tous types melanges",
+  }
+  ... (56 lignes de plus)
+
+--- scripts\concepts_llm_patients.py (28 lignes) ---
+  import json, os, urllib.request
+  from neo4j import GraphDatabase
+  
+  MODEL = "llama3.2:latest"
+  def ask(prompt):
+      body = json.dumps({"model": MODEL, "prompt": prompt, "format": "json", "stream": False,
+                         "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+      req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+      with urllib.request.urlopen(req, timeout=600) as r:
+          return json.loads(json.loads(r.read())["response"])
+  
+  d = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  with d.session() as s:
+      concepts = [r["n"] for r in s.run("MATCH (c:Concept) RETURN c.name AS n ORDER BY n")]
+  ... (14 lignes de plus)
+
+--- scripts\corrections_lakehouse.py (128 lignes) ---
+  import os
+  from pyspark.sql import SparkSession, functions as F
+  from pyspark.sql.types import StructField, StructType, StringType
+  
+  EP, KEY, SECRET = os.environ["MINIO_ENDPOINT"], os.environ["MINIO_KEY"], os.environ["MINIO_SECRET"]
+  FIX_ZIP = os.getenv("FIX_ZIP") == "1"
+  LAND = "s3a://landing/synthea"
+  
+  spark = (SparkSession.builder.appName("corrections_lakehouse")
+      .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+      .config("spark.sql.catalog.lake", "org.apache.iceberg.spark.SparkCatalog")
+      .config("spark.sql.catalog.lake.type", "hadoop")
+      .config("spark.sql.catalog.lake.warehouse", "s3a://lakehouse/lake/warehouse")
+      .config("spark.sql.shuffle.partitions", "8")
+  ... (114 lignes de plus)
+
+--- scripts\evaluer_llm.py (52 lignes) ---
+  import csv, os, sys
+  from pathlib import Path
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  V1, V2, EVAL = ROOT / "annotations_llm_v1.csv", ROOT / "annotations_llm.csv", ROOT / "annotations_eval.csv"
+  mode = sys.argv[1] if len(sys.argv) > 1 else ""
+  
+  
+  def read(path):
+      with open(path, encoding="utf-8-sig", newline="") as f:
+          return {r["jeu"]: r for r in csv.DictReader(f, delimiter=";")}
+  
+  
+  def norm(v):
+  ... (38 lignes de plus)
+
+--- scripts\export_graph_full.py (13 lignes) ---
+  import json, os
+  from pathlib import Path
+  from neo4j import GraphDatabase
+  
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  with driver.session() as s:
+      nodes = s.run("MATCH (n) RETURN elementId(n) AS id, labels(n) AS labels, properties(n) AS props").data()
+      rels = s.run("MATCH (a)-[r]->(b) RETURN elementId(a) AS src, elementId(b) AS dst, type(r) AS type, properties(r) AS props").data()
+  Path("data").mkdir(exist_ok=True)
+  Path("data/graph_full.json").write_text(
+      json.dumps({"nodes": nodes, "relationships": rels}, ensure_ascii=False, default=str), encoding="utf-8")
+  print(f"{len(nodes)} noeuds, {len(rels)} relations -> data/graph_full.json")
+  driver.close()
+
+--- scripts\extract_metadata.py (94 lignes) ---
+  """Etape 1 : catalogue technique des fichiers Synthea.
+  
+  Lit les CSV (datasets/synthea) avec DuckDB et produit :
+    data/metadata/synthea_metadata.json
+    data/metadata/synthea_metadata.csv
+  
+  Aucune donnee patient n'est ecrite : seulement noms, types, comptages.
+  Les colonnes qui ressemblent a des cles etrangeres (PATIENT, ENCOUNTER,
+  PROVIDER...) sont listees dans "reference_hints" pour alimenter le graphe.
+  """
+  import csv
+  import json
+  import os
+  from datetime import datetime, timezone
+  ... (80 lignes de plus)
+
+--- scripts\find_links.py (25 lignes) ---
+  import csv, io, json, re
+  from collections import defaultdict
+  from pathlib import Path
+  import boto3
+  
+  env = dict(l.strip().split("=", 1) for l in Path("infra/.env").read_text(encoding="utf-8").splitlines()
+             if "=" in l and not l.startswith("#"))
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      region_name="us-east-1")
+  def get(key): return s3.get_object(Bucket="landing", Key=key)["Body"].read()
+  
+  patients = {r["Id"] for r in csv.DictReader(io.StringIO(get("synthea/csv/patients.csv").decode("utf-8")))}
+  found = defaultdict(set)
+  ... (11 lignes de plus)
+
+--- scripts\finir_llm_lakehouse.py (224 lignes) ---
+  """Fin de la partie LLM du lakehouse : trois commandes.
+  
+    gold         Relance les 6 tables Gold et leurs colonnes avec une instruction
+                 qui explique ce qu'est une table Gold (un resume avec des comptages).
+                 Les descriptions precedentes sont gardees dans llm_description_v1
+                 (tables et colonnes), les nouvelles vont dans llm_description.
+                 Ecrit annotations_gold_v2.csv pour comparer v1 et v2.
+                 Besoin de Neo4j, d'Ollama et de NEO4J_PASSWORD :
+                 uv run --with neo4j python scripts/finir_llm_lakehouse.py gold
+  
+    echantillon  Tire 30 colonnes au hasard (graine fixe 42, donc reproductible)
+                 dans annotations_colonnes_lakehouse.csv et ecrit
+                 echantillon_colonnes_notation.csv. Pas besoin de Neo4j :
+                 python scripts/finir_llm_lakehouse.py echantillon
+  ... (210 lignes de plus)
+
+--- scripts\graphe_final.py (98 lignes) ---
+  import csv, hashlib, io, json, re
+  from collections import defaultdict
+  from pathlib import Path
+  import boto3, pydicom
+  
+  env = dict(l.strip().split("=", 1) for l in Path("infra/.env").read_text(encoding="utf-8").splitlines()
+             if "=" in l and not l.startswith("#"))
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      region_name="us-east-1")
+  UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+  
+  values = defaultdict(set)      # (jeu, colonne) -> identifiants distincts
+  count = defaultdict(int)       # (jeu, colonne) -> nombre d'identifiants
+  ... (84 lignes de plus)
+
+--- scripts\import_graph_full.py (32 lignes) ---
+  import json, os, re
+  from collections import defaultdict
+  from pathlib import Path
+  from neo4j import GraphDatabase
+  
+  data = json.loads(Path("data/graph_full.json").read_text(encoding="utf-8"))
+  ok = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  with driver.session() as s:
+      if s.run("MATCH (n) RETURN count(n) AS c").single()["c"] > 0:
+          raise SystemExit("La base n'est pas vide : utilise une instance neuve.")
+      groups = defaultdict(list)
+      for n in data["nodes"]:
+          groups[tuple(sorted(n["labels"]))].append({"eid": n["id"], "props": n["props"]})
+  ... (18 lignes de plus)
+
+--- scripts\inspecter_fhir.py (34 lignes) ---
+  import json, re
+  from collections import defaultdict
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+  ... (20 lignes de plus)
+
+--- scripts\inventory_minio.py (38 lignes) ---
+  import re
+  from collections import defaultdict
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+  ... (24 lignes de plus)
+
+--- scripts\lakehouse_io.py (33 lignes) ---
+  import re, sys
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      config=Config(signature_version="s3v4"), region_name="us-east-1")
+  ... (19 lignes de plus)
+
+--- scripts\list_minio_csv.py (31 lignes) ---
+  import os, sys
+  import boto3
+  from botocore.client import Config
+  
+  s3 = boto3.client(
+      "s3",
+      endpoint_url=os.getenv("MINIO_ENDPOINT", "http://localhost:63020"),
+      aws_access_key_id=os.environ["MINIO_USER"],
+      aws_secret_access_key=os.environ["MINIO_PASSWORD"],
+      config=Config(signature_version="s3v4"),
+      region_name="us-east-1",
+  )
+  bucket = os.getenv("MINIO_BUCKET", "landing")
+  prefix = os.getenv("MINIO_PREFIX", "synthea/")
+  ... (17 lignes de plus)
+
+--- scripts\load_neo4j.py (23 lignes) ---
+  import json, os
+  from pathlib import Path
+  from neo4j import GraphDatabase
+  
+  path = Path(__file__).resolve().parent.parent / "data/metadata/synthea_metadata.json"
+  entries = json.loads(path.read_text(encoding="utf-8"))
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  with driver.session() as s:
+      for e in entries:
+          s.run("""MERGE (d:LHDataset {name: $name})
+                   SET d.table = $table, d.rows = $rows
+                   MERGE (f:LHFormat {name: $format})
+                   MERGE (d)-[:HAS_FORMAT]->(f)""",
+                name=e["file"], table=e.get("table"), rows=e.get("rows"), format=e.get("format")).consume()
+  ... (9 lignes de plus)
+
+--- scripts\mini_lakehouse.py (110 lignes) ---
+  import os, re, sys
+  from pathlib import Path
+  import boto3, duckdb, pyarrow as pa, pyarrow.parquet as pq
+  from botocore.client import Config
+  from pyiceberg.catalog.sql import SqlCatalog
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  CSV_DIR = Path(os.getenv("CSV_DIR", ROOT / "datasets/synthea"))
+  LAKE = Path(os.getenv("LAKE_DIR", ROOT / "lakehouse_local"))
+  SILVER, GOLD = LAKE / "silver", LAKE / "gold"
+  for d in (CSV_DIR, SILVER, GOLD):
+      d.mkdir(parents=True, exist_ok=True)
+  
+  # --- identifiants depuis infra/.env
+  ... (96 lignes de plus)
+
+--- scripts\normaliser_notes.py (32 lignes) ---
+  import csv
+  from collections import Counter
+  
+  FICHIERS = {"annotations_tables_lakehouse.csv": [-1],
+              "echantillon_colonnes_notation.csv": [-1],
+              "annotations_gold_v2.csv": [-2, -1]}
+  VALIDES = {"oui", "partiel", "non"}
+  
+  for f, cols in FICHIERS.items():
+      try:
+          with open(f, newline="", encoding="utf-8-sig") as fh:
+              rows = list(csv.reader(fh, delimiter=";"))
+      except FileNotFoundError:
+          print(f"{f} : introuvable")
+  ... (18 lignes de plus)
+
+--- scripts\noter_interactif.py (100 lignes) ---
+  import csv, os, sys
+  
+  CSV_COLONNES = "annotations_colonnes_lakehouse.csv"
+  FICHIERS = {"tables": "annotations_tables_lakehouse.csv",
+              "echantillon": "echantillon_colonnes_notation.csv",
+              "gold": "annotations_gold_v2.csv"}
+  CHOIX = {"o": "oui", "p": "partiel", "n": "non"}
+  
+  
+  def lire(chemin):
+      with open(chemin, newline="", encoding="utf-8-sig") as f:
+          return list(csv.reader(f, delimiter=";"))
+  
+  
+  ... (86 lignes de plus)
+
+--- scripts\pipeline_graphe.py (45 lignes) ---
+  import csv, io, os
+  from pathlib import Path
+  import boto3
+  from neo4j import GraphDatabase
+  
+  env = dict(l.strip().split("=", 1) for l in Path("infra/.env").read_text(encoding="utf-8").splitlines()
+             if "=" in l and not l.startswith("#"))
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      region_name="us-east-1")
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  driver.verify_connectivity()
+  SENSITIVE = {"SSN", "DRIVERS", "PASSPORT", "FIRST", "LAST", "MAIDEN", "ADDRESS", "BIRTHDATE"}
+  
+  ... (31 lignes de plus)
+
+--- scripts\qualite_fix_zip.py (27 lignes) ---
+  import glob, os
+  import duckdb
+  from neo4j import GraphDatabase
+  
+  files = [f.replace("\\", "/") for f in glob.glob("export_lakehouse/**/*.parquet", recursive=True)]
+  con = duckdb.connect()
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  with driver.session() as s:
+      for n in ("patients", "payers"):
+          t = "synthea." + n
+          good = []
+          for f in [f for f in files if f"/synthea/{n}/" in f and "/data/" in f]:
+              typ = {r[0]: r[1] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{f}')").fetchall()}
+              print(n, f.split("/")[-1][:40], "ZIP =", typ.get("ZIP"))
+  ... (13 lignes de plus)
+
+--- scripts\qualite_lakehouse.py (33 lignes) ---
+  import glob, os
+  import duckdb
+  from neo4j import GraphDatabase
+  
+  files = [f.replace("\\", "/") for f in glob.glob("export_lakehouse/**/*.parquet", recursive=True)]
+  driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+  con = duckdb.connect()
+  done, skipped = 0, []
+  with driver.session() as s:
+      tables = [r["n"] for r in s.run("MATCH (t:LHTable {layer:'silver'}) RETURN t.name AS n ORDER BY n")]
+      for t in tables:
+          schema, n = t.split(".", 1)
+          fl = [f for f in files if f"/{schema}/{n}/" in f and "/data/" in f]
+          if not fl:
+  ... (19 lignes de plus)
+
+--- scripts\qualite_v2.py (113 lignes) ---
+  """Qualite v2 : unicite, doublons, dates incoherentes, valeurs negatives.
+  
+  Complete qualite_lakehouse.py (qui mesure seulement les valeurs manquantes).
+  Meme source que lui : export_lakehouse/**/*.parquet, tables Silver du graphe.
+  
+  Par defaut : ESSAI, rien n'est ecrit dans le graphe. Ajouter --appliquer pour ecrire.
+  Usage (depuis data-eng-lab, Neo4j demarre) :
+      export NEO4J_PASSWORD='...'
+      uv run --no-project --with neo4j --with duckdb python scripts/qualite_v2.py
+      uv run --no-project --with neo4j --with duckdb python scripts/qualite_v2.py --appliquer
+  
+  Proprietes ajoutees sur LHLakeColumn : distinct_count, duplicate_values, unique_all, negative_values
+  Proprietes ajoutees sur LHTable      : date_violations, quality_version
+  """
+  ... (99 lignes de plus)
+
+--- scripts\reduce_landing.py (29 lignes) ---
+  import os, re, sys
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      config=Config(signature_version="s3v4"), region_name="us-east-1")
+  ... (15 lignes de plus)
+
+--- scripts\resume_projet.py (161 lignes) ---
+  """Resume complet du projet dans resume_projet.txt (LECTURE SEULE).
+  
+  Ne modifie aucun fichier du depot et n'ecrit rien dans Neo4j.
+  Contenu : historique Git, arborescence, debut de chaque script, HANDOVER.md,
+  code complet des scripts qui produisent les proprietes "inconnues" du graphe,
+  structure du graphe Neo4j (etiquettes, relations, proprietes, exemples),
+  comptage des lignes de chaque CSV.
+  Le mot de passe Neo4j (variable NEO4J_PASSWORD) est masque dans la sortie.
+  
+  Usage, depuis le dossier du depot :
+      export NEO4J_PASSWORD='ton_vrai_mot_de_passe'
+      uv run --with neo4j python scripts/resume_projet.py
+  Sans NEO4J_PASSWORD, la partie Neo4j est simplement ignoree.
+  """
+  ... (147 lignes de plus)
+
+--- scripts\run_all.sh (32 lignes) ---
+  #!/usr/bin/env bash
+  set -euo pipefail
+  cd "$(dirname "$0")/.."
+  KEY=$(grep '^MINIO_ICEBERG_ACCESS_KEY=' infra/.env | cut -d= -f2 | tr -d '\r')
+  SECRET=$(grep '^MINIO_ICEBERG_SECRET_KEY=' infra/.env | cut -d= -f2 | tr -d '\r')
+  PORT=$(grep '^MINIO_PORT=' infra/.env | cut -d= -f2 | tr -d '\r'); PORT=${PORT:-63020}
+  HERE=$(pwd -W)
+  
+  echo "== 1. Metadonnees DICOM"
+  uv run --no-project --with boto3 --with pydicom python scripts/stage_dicom.py
+  
+  echo "== 2. Spark : CSV, DNA, FHIR, DICOM -> Iceberg dans MinIO + Gold"
+  MSYS_NO_PATHCONV=1 docker run --rm --user root \
+    -e MINIO_ENDPOINT=http://host.docker.internal:$PORT -e MINIO_KEY=$KEY -e MINIO_SECRET=$SECRET \
+  ... (18 lignes de plus)
+
+--- scripts\run_llm.sh (35 lignes) ---
+  #!/bin/bash
+  # Enchaine les etapes LLM. Usage : export NEO4J_PASSWORD='...' puis bash scripts/run_llm.sh
+  set -u
+  cd "$(dirname "$0")/.."
+  if [ -z "${NEO4J_PASSWORD:-}" ]; then echo "NEO4J_PASSWORD non defini"; exit 1; fi
+  if ! curl -s http://localhost:11434/api/tags > /dev/null; then echo "Ollama ne repond pas : ouvre Ollama"; exit 1; fi
+  export OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8
+  step() { echo; echo "=== $1"; }
+  step "0. Sauvegarde du graphe avant LLM"
+  uv run --no-project --with neo4j python scripts/export_graph_full.py
+  cp data/graph_full.json data/graph_full_avant_llm.json
+  step "1. Concepts par LLM (29 tables)"
+  uv run --no-project --with neo4j python scripts/concepts_llm.py | sed -n '/== COMPARAISON/,$p'
+  step "2. Concept patients (essai cible)"
+  ... (21 lignes de plus)
+
+--- scripts\run_verif.sh (18 lignes) ---
+  #!/bin/bash
+  # Enchaine les controles et l'export. Usage : export NEO4J_PASSWORD='...' puis bash scripts/run_verif.sh
+  set -u
+  cd "$(dirname "$0")/.."
+  if [ -z "${NEO4J_PASSWORD:-}" ]; then echo "NEO4J_PASSWORD non defini"; exit 1; fi
+  step() { echo; echo "=== $1"; }
+  step "1. Comptages Bronze/Silver"
+  uv run --no-project --with boto3 python scripts/verify_counts.py | tail -3
+  step "2. Inventaire des tables et types"
+  uv run --no-project --with boto3 python scripts/verify_lakehouse.py | tail -2
+  uv run --no-project --with boto3 python scripts/verifier_types.py | tail -2
+  step "3. Controle global (MinIO, catalogue, Neo4j)"
+  uv run --no-project --with boto3 --with neo4j python scripts/verif_globale.py 2>&1 | grep -E "ECART|BILAN"
+  step "4. Liens verifies sur Silver"
+  ... (4 lignes de plus)
+
+--- scripts\show_catalog.py (14 lignes) ---
+  import json, sys
+  from pathlib import Path
+  
+  p = Path(__file__).resolve().parent.parent / "data/metadata/synthea_metadata.json"
+  entries = json.loads(p.read_text(encoding="utf-8"))
+  print(f"{len(entries)} entrées\n")
+  for e in entries:
+      print(f"- {str(e.get('file')):40s} format={e.get('format')}")
+  if len(sys.argv) > 1:
+      for e in entries:
+          if sys.argv[1].lower() in str(e.get("file", "")).lower() or sys.argv[1].lower() == str(e.get("format", "")).lower():
+              print("\n=== DÉTAIL :", e.get("file"))
+              print(json.dumps(e, indent=2, ensure_ascii=False)[:4000])
+              break
+
+--- scripts\spark_lakehouse.py (67 lignes) ---
+  """Pipeline Spark : CSV (Bronze) -> Silver (Parquet) -> Iceberg -> Gold.
+  
+  Execute dans le conteneur Spark avec le repo monte sur /work.
+  """
+  import glob
+  import os
+  
+  from pyspark.sql import SparkSession
+  
+  CSV_DIR = os.getenv("CSV_DIR", "/work/datasets/synthea")
+  LAKE = os.getenv("LAKE_DIR", "/work/lakehouse_spark")
+  
+  spark = (
+      SparkSession.builder.appName("synthea_lakehouse")
+  ... (53 lignes de plus)
+
+--- scripts\spark_lakehouse_s3.py (74 lignes) ---
+  import os
+  from pyspark.sql import SparkSession, functions as F
+  
+  EP, KEY, SECRET = os.environ["MINIO_ENDPOINT"], os.environ["MINIO_KEY"], os.environ["MINIO_SECRET"]
+  LAND = "s3a://landing/synthea"
+  WH = "s3a://lakehouse/lake/warehouse"
+  CSV_TABLES = ["allergies", "careplans", "conditions", "devices", "encounters", "imaging_studies",
+                "immunizations", "medications", "observations", "organizations", "patients",
+                "payer_transitions", "payers", "procedures", "providers", "supplies"]
+  
+  spark = (SparkSession.builder.appName("synthea_lakehouse_all")
+      .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+      .config("spark.sql.catalog.lake", "org.apache.iceberg.spark.SparkCatalog")
+      .config("spark.sql.catalog.lake.type", "hadoop")
+  ... (60 lignes de plus)
+
+--- scripts\stage_dicom.py (31 lignes) ---
+  import csv, io, os, re
+  from pathlib import Path
+  import boto3, pydicom
+  from botocore.client import Config
+  
+  EP = os.getenv("MINIO_ENDPOINT")
+  KEY, SECRET = os.getenv("MINIO_KEY"), os.getenv("MINIO_SECRET")
+  if not (EP and KEY and SECRET):
+      env = {}
+      for line in (Path(__file__).resolve().parent.parent / "infra/.env").read_text(encoding="utf-8").splitlines():
+          m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+          if m:
+              env[m.group(1)] = m.group(2).strip()
+      EP = f"http://localhost:{env.get('MINIO_PORT','63020')}"
+  ... (17 lignes de plus)
+
+--- scripts\transfer_synthea_to_minio.py (220 lignes) ---
+  
+  """Transfer the complete Synthea dataset from AWS S3 to MinIO."""
+  
+  from pathlib import Path
+  from concurrent.futures import ThreadPoolExecutor, as_completed
+  import time
+  
+  import boto3
+  from botocore import UNSIGNED
+  from botocore.config import Config
+  from botocore.exceptions import ClientError
+  
+  from datasets.s3 import s3_client_from_env
+  
+  ... (206 lignes de plus)
+
+--- scripts\verif_globale.py (60 lignes) ---
+  import json, os, re
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  from neo4j import GraphDatabase
+  
+  ROOT = Path(".")
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+  ... (46 lignes de plus)
+
+--- scripts\verifier_bronze_aws.py (53 lignes) ---
+  """Verifie que les fichiers de landing/synthea viennent bien du bucket public AWS synthea-open-data :
+  meme nom, meme taille. Lecture seule (ne telecharge aucun fichier, liste seulement).
+  
+  Usage : uv run --no-project --with boto3 python scripts/verifier_bronze_aws.py
+  """
+  import re
+  from pathlib import Path
+  
+  import boto3
+  from botocore import UNSIGNED
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  ... (39 lignes de plus)
+
+--- scripts\verifier_liens_silver.py (74 lignes) ---
+  import glob, os
+  import duckdb
+  from neo4j import GraphDatabase
+  
+  UUID = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+  TARGETS = ["patients", "encounters", "organizations", "providers", "payers"]
+  SEUIL = 0.95
+  files = [f.replace("\\", "/") for f in glob.glob("export_lakehouse/**/*.parquet", recursive=True)]
+  con = duckdb.connect()
+  
+  
+  def table_files(n):
+      fl = [f for f in files if f"/synthea/{n}/" in f and "/data/" in f]
+      if n in ("patients", "payers"):
+  ... (60 lignes de plus)
+
+--- scripts\verifier_silver_live.py (79 lignes) ---
+  """Compare le nombre de lignes de Bronze (compte en direct) avec celui de chaque table Silver,
+  lu dans le registre Iceberg (metadata), sans ecrire de chiffre a la main. Lecture seule.
+  
+  Usage : uv run --no-project --with boto3 python scripts/verifier_silver_live.py
+  """
+  import json
+  import re
+  import sys
+  from pathlib import Path
+  
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  ... (65 lignes de plus)
+
+--- scripts\verifier_types.py (45 lignes) ---
+  import json, re
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      config=Config(signature_version="s3v4"), region_name="us-east-1")
+  ... (31 lignes de plus)
+
+--- scripts\verifier_types_complet.py (44 lignes) ---
+  import csv, json, re
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      config=Config(signature_version="s3v4"), region_name="us-east-1")
+  ... (30 lignes de plus)
+
+--- scripts\verifier_zip.py (31 lignes) ---
+  import csv, io, re
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      config=Config(signature_version="s3v4"), region_name="us-east-1")
+  ... (17 lignes de plus)
+
+--- scripts\verify_counts.py (56 lignes) ---
+  import json, re
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+      config=Config(signature_version="s3v4"), region_name="us-east-1")
+  ... (42 lignes de plus)
+
+--- scripts\verify_gold.py (47 lignes) ---
+  import os
+  from pyspark.sql import SparkSession, functions as F
+  
+  EP, KEY, SECRET = os.environ["MINIO_ENDPOINT"], os.environ["MINIO_KEY"], os.environ["MINIO_SECRET"]
+  spark = (SparkSession.builder.appName("verify_gold")
+      .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+      .config("spark.sql.catalog.lake", "org.apache.iceberg.spark.SparkCatalog")
+      .config("spark.sql.catalog.lake.type", "hadoop")
+      .config("spark.sql.catalog.lake.warehouse", "s3a://lakehouse/lake/warehouse")
+      .config("spark.hadoop.fs.s3a.endpoint", EP)
+      .config("spark.hadoop.fs.s3a.access.key", KEY)
+      .config("spark.hadoop.fs.s3a.secret.key", SECRET)
+      .config("spark.hadoop.fs.s3a.path.style.access", "true")
+      .config("spark.hadoop.fs.s3a.connection.ssl.enabled", "false")
+  ... (33 lignes de plus)
+
+--- scripts\verify_lakehouse.py (36 lignes) ---
+  import re
+  from collections import defaultdict
+  from pathlib import Path
+  import boto3
+  from botocore.client import Config
+  
+  ROOT = Path(__file__).resolve().parent.parent
+  env = {}
+  for line in (ROOT / "infra/.env").read_text(encoding="utf-8").splitlines():
+      m = re.match(r"^([A-Z0-9_]+)=(.*)$", line.strip())
+      if m:
+          env[m.group(1)] = m.group(2).strip()
+  s3 = boto3.client("s3", endpoint_url=f"http://localhost:{env.get('MINIO_PORT','63020')}",
+      aws_access_key_id=env["MINIO_ICEBERG_ACCESS_KEY"], aws_secret_access_key=env["MINIO_ICEBERG_SECRET_KEY"],
+  ... (22 lignes de plus)
+
+==============================================================================
+4. CODE COMPLET des scripts qui mentionnent les proprietes a expliquer
+==============================================================================
+
+##### scripts\colonnes_llm.py  (mentionne : rule_sensitive) #####
+import json, os, re, urllib.request
+from neo4j import GraphDatabase
+
+MODEL = "llama3.2:latest"
+RULE = re.compile(r"(SSN|DRIVERS|PASSPORT|FIRST|LAST|MAIDEN|ADDRESS|BIRTHDATE|ZIP|LAT|LON|PHONE|EMAIL)", re.I)
+
+def ask(prompt):
+    body = json.dumps({"model": MODEL, "prompt": prompt, "format": "json", "stream": False,
+                       "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.loads(json.loads(r.read())["response"])
+
+d = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+tot_llm = tot_rule = tot_both = 0
+with d.session() as s:
+    tables = s.run("MATCH (t:LHTable)-[:HAS_COLUMN]->(k:LHLakeColumn) "
+                   "WITH t, collect(k.name) AS cols RETURN t.name AS n, cols ORDER BY n").data()
+    for t in tables:
+        cols = t["cols"]
+        prompt = (f"Table: {t['n'].split('.',1)[1]}. Colonnes: {', '.join(cols)}.\n"
+                  "Quelles colonnes permettent d'identifier une personne (identifiant, nom, adresse, naissance, localisation) ? "
+                  'Reponds en JSON: {"sensibles": ["COLONNE", ...]} avec des noms pris dans la liste, ou [] si aucune.')
+        try:
+            ans = ask(prompt).get("sensibles", [])
+        except Exception as e:
+            print(t["n"], "erreur", type(e).__name__); continue
+        llm = {c for c in ans if c in cols}
+        rule = {c for c in cols if RULE.search(c)}
+        s.run("MATCH (:LHTable {name:$t})-[:HAS_COLUMN]->(k:LHLakeColumn) "
+              "SET k.llm_sensitive = k.name IN $l, k.rule_sensitive = k.name IN $r", t=t["n"], l=list(llm), r=list(rule))
+        tot_llm += len(llm); tot_rule += len(rule); tot_both += len(llm & rule)
+        print(f"{t['n']:34s} llm={len(llm):2d} regle={len(rule):2d} communes={len(llm & rule):2d}")
+    print("\n== COMPARAISON")
+    print(f"llm={tot_llm} regle={tot_rule} communes={tot_both}")
+d.close()
+
+##### scripts\concepts_llm.py  (mentionne : HAS_CONCEPT_LLM) #####
+import json, os, urllib.request
+from neo4j import GraphDatabase
+
+MODEL = "llama3.2:latest"
+HINTS = {
+    "Demographie": "informations sur les personnes (sexe, naissance, adresse)",
+    "Soins cliniques": "consultations, diagnostics, observations, procedures, allergies, plans de soins",
+    "Medicaments": "medicaments, prescriptions, fournitures medicales",
+    "Facturation et assurance": "payeurs, assurances, couverture, couts de prise en charge",
+    "Organisation": "hopitaux, organisations et professionnels de sante",
+    "Genomique": "variants genetiques, ADN",
+    "Imagerie": "images medicales, etudes d'imagerie, DICOM",
+    "Donnees brutes FHIR": "ressources FHIR en JSON, tous types melanges",
+}
+
+
+def ask(prompt):
+    body = json.dumps({"model": MODEL, "prompt": prompt, "format": "json", "stream": False,
+                       "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.loads(json.loads(r.read())["response"])
+
+
+driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+with driver.session() as s:
+    concepts = [r["n"] for r in s.run("MATCH (c:Concept) RETURN c.name AS n ORDER BY n")]
+    tables = s.run("""MATCH (t:LHTable)
+                      OPTIONAL MATCH (t)-[:HAS_COLUMN]->(k:LHLakeColumn)
+                      WITH t, collect(k.name) AS cols
+                      OPTIONAL MATCH (t)-[:HAS_CONCEPT]->(c:Concept)
+                      RETURN t.name AS name, t.layer AS layer, cols, c.name AS regle ORDER BY name""").data()
+    liste = "\n".join(f"- {c} : {HINTS.get(c, '')}" for c in concepts)
+    accord, desaccords, invalides = 0, [], []
+    for t in tables:
+        short = t["name"].split(".", 1)[1]
+        prompt = ("Tu classes les tables d'un data lakehouse de sante (donnees fictives).\n"
+                  f"Table: {short} (couche {t['layer']})\n"
+                  f"Colonnes: {', '.join(t['cols'][:20])}\n\n"
+                  "Choisis UN SEUL domaine dans cette liste fermee :\n" + liste + "\n\n"
+                  'Reponds uniquement en JSON de la forme {"domaine": "<nom exact du domaine choisi>"}')
+        choix = None
+        for _ in range(2):
+            try:
+                v = str(ask(prompt).get("domaine", "")).strip()
+            except Exception as e:
+                print("erreur Ollama :", type(e).__name__)
+                v = ""
+            if v in concepts:
+                choix = v
+                break
+        if not choix:
+            invalides.append(t["name"])
+            print(f"{t['name']:36s} reponse invalide")
+            continue
+        s.run("MATCH (t:LHTable {name:$t}), (c:Concept {name:$c}) "
+              "MERGE (t)-[r:HAS_CONCEPT_LLM]->(c) SET r.source='llm', r.model=$m",
+              t=t["name"], c=choix, m=MODEL)
+        ok = choix == t["regle"]
+        accord += ok
+        if not ok:
+            desaccords.append((t["name"], t["regle"], choix))
+        print(f"{t['name']:36s} llm={choix:26s} regle={t['regle']:26s} {'OK' if ok else 'DESACCORD'}")
+    n = len(tables)
+    print("\n== COMPARAISON")
+    print(f"accord LLM/regle : {accord}/{n} ({100*accord/n:.0f} %)")
+    print("reponses invalides :", invalides or "aucune")
+    for d in desaccords:
+        print("DESACCORD", d)
+driver.close()
+
+##### scripts\concepts_llm_patients.py  (mentionne : HAS_CONCEPT_LLM) #####
+import json, os, urllib.request
+from neo4j import GraphDatabase
+
+MODEL = "llama3.2:latest"
+def ask(prompt):
+    body = json.dumps({"model": MODEL, "prompt": prompt, "format": "json", "stream": False,
+                       "options": {"temperature": 0, "num_ctx": 1024}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.loads(json.loads(r.read())["response"])
+
+d = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+with d.session() as s:
+    concepts = [r["n"] for r in s.run("MATCH (c:Concept) RETURN c.name AS n ORDER BY n")]
+    cols = [r["n"] for r in s.run("MATCH (:LHTable {name:'synthea.patients'})-[:HAS_COLUMN]->(k) RETURN k.name AS n")]
+    prompt = ("Table: patients. Colonnes: " + ", ".join(cols) + ".\n"
+              "Reponds avec EXACTEMENT un de ces mots, recopie-le sans le modifier : " + " | ".join(concepts) +
+              '\nFormat: {"domaine": "..."}')
+    v = ""
+    for _ in range(3):
+        v = str(ask(prompt).get("domaine", "")).strip()
+        if v in concepts:
+            break
+    print("reponse :", v, "| valide :", v in concepts)
+    if v in concepts:
+        s.run("MATCH (t:LHTable {name:'synthea.patients'}), (c:Concept {name:$c}) "
+              "MERGE (t)-[r:HAS_CONCEPT_LLM]->(c) SET r.source='llm', r.model=$m, r.essai='cible'", c=v, m=MODEL)
+d.close()
+
+##### scripts\qualite_v2.py  (mentionne : quality_version, date_violations) #####
+"""Qualite v2 : unicite, doublons, dates incoherentes, valeurs negatives.
+
+Complete qualite_lakehouse.py (qui mesure seulement les valeurs manquantes).
+Meme source que lui : export_lakehouse/**/*.parquet, tables Silver du graphe.
+
+Par defaut : ESSAI, rien n'est ecrit dans le graphe. Ajouter --appliquer pour ecrire.
+Usage (depuis data-eng-lab, Neo4j demarre) :
+    export NEO4J_PASSWORD='...'
+    uv run --no-project --with neo4j --with duckdb python scripts/qualite_v2.py
+    uv run --no-project --with neo4j --with duckdb python scripts/qualite_v2.py --appliquer
+
+Proprietes ajoutees sur LHLakeColumn : distinct_count, duplicate_values, unique_all, negative_values
+Proprietes ajoutees sur LHTable      : date_violations, quality_version
+"""
+import glob, os, re, sys
+import duckdb
+
+# colonnes numeriques ou une valeur negative n'a pas de sens (couts, couvertures, quantites)
+NEG = re.compile(r"COST|COVERAGE|DISPENSES|EXPENSES|INCOME|QUANTITY|AMOUNT", re.I)
+NUM = {"TINYINT", "SMALLINT", "INTEGER", "BIGINT", "HUGEINT", "FLOAT", "DOUBLE", "DECIMAL"}
+# couples (debut, fin) : la fin ne doit pas etre avant le debut
+PAIRES_DATES = (("START", "STOP"), ("BIRTHDATE", "DEATHDATE"))
+
+
+def est_num(t):
+    return t.split("(")[0] in NUM
+
+
+def est_date(t):
+    return t == "DATE" or t.startswith("TIMESTAMP")
+
+
+def mesurer(con, src):
+    """Mesure une table. Retourne (nb_lignes, mesures_par_colonne, violations_dates, regles_ignorees)."""
+    types = {r[0]: r[1] for r in con.execute(f"DESCRIBE SELECT * FROM {src}").fetchall()}
+    rows = con.execute(f"SELECT count(*) FROM {src}").fetchone()[0]
+    cols = {}
+    for c, t in types.items():
+        # une colonne a la fois : peu de memoire, important sur un disque presque plein
+        nn, dist = con.execute(f'SELECT count("{c}"), count(DISTINCT "{c}") FROM {src}').fetchone()
+        m = {"distinct_count": dist,
+             "duplicate_values": nn - dist,
+             "unique_all": bool(rows and dist == rows)}   # toutes les valeurs distinctes et aucune vide
+        if est_num(t) and NEG.search(c):
+            m["negative_values"] = con.execute(f'SELECT count(*) FROM {src} WHERE "{c}" < 0').fetchone()[0]
+        cols[c] = m
+    violations, ignorees = {}, []
+    for a, b in PAIRES_DATES:
+        if a in types and b in types:
+            if est_date(types[a]) and est_date(types[b]):
+                violations[f"{b}<{a}"] = con.execute(
+                    f'SELECT count(*) FROM {src} WHERE "{b}" < "{a}"').fetchone()[0]
+            else:
+                ignorees.append(f"{a}/{b} (type {types[a]}/{types[b]})")
+    return rows, cols, violations, ignorees
+
+
+def main():
+    from neo4j import GraphDatabase
+    appliquer = "--appliquer" in sys.argv
+    files = [f.replace("\\", "/") for f in glob.glob("export_lakehouse/**/*.parquet", recursive=True)]
+    driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+    con = duckdb.connect()
+    con.execute("PRAGMA memory_limit='1GB'")
+    mesures, sautees = 0, []
+    with driver.session() as s:
+        tables = s.run("MATCH (t:LHTable {layer:'silver'}) RETURN t.name AS n, t.rows AS r ORDER BY n").data()
+        for rec in tables:
+            t, rows_graphe = rec["n"], rec["r"]
+            schema, n = t.split(".", 1)
+            fl = [f for f in files if f"/{schema}/{n}/" in f and "/data/" in f]
+            if n in ("patients", "payers"):
+                # ne garder que le Parquet courant (ZIP en texte), pas l'ancien (ZIP en entier)
+                keep = []
+                for f in fl:
+                    typ = {r[0]: r[1] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{f}')").fetchall()}
+                    if typ.get("ZIP") == "VARCHAR":
+                        keep.append(f)
+                fl = keep
+            if not fl:
+                sautees.append((t, "aucun fichier"))
+                continue
+            src = "read_parquet([" + ",".join("'" + f + "'" for f in fl) + "])"
+            rows, cols, viol, ign = mesurer(con, src)
+            # garde-fou : meme nombre de lignes que dans le graphe, sinon des vieux fichiers se melangent
+            if rows_graphe is not None and rows != rows_graphe:
+                sautees.append((t, f"{rows} lignes lues contre {rows_graphe} dans le graphe"))
+                continue
+            cles = [c for c, m in cols.items() if m["unique_all"]]
+            dup = {c: m["duplicate_values"] for c, m in cols.items() if m["duplicate_values"] and c.lower() == "id"}
+            neg = {c: m["negative_values"] for c, m in cols.items() if m.get("negative_values")}
+            print(f"{t:34s} lignes={rows:>9} cles={cles or '-'}"
+                  + (f" ID_EN_DOUBLE={dup}" if dup else "")
+                  + (f" negatifs={neg}" if neg else "")
+                  + (f" dates={ {k: v for k, v in viol.items() if v} }" if any(viol.values()) else ""))
+            if ign:
+                print(f"    regles de dates ignorees (colonnes texte) : {ign}")
+            if appliquer:
+                s.run("MATCH (t:LHTable {name:$t}) SET t.date_violations=$v, t.quality_version='v2'",
+                      t=t, v=sum(viol.values()))
+                s.run("UNWIND $items AS i MATCH (k:LHLakeColumn {id:$t + '.' + i.name}) SET k += i.props",
+                      t=t, items=[{"name": c, "props": m} for c, m in cols.items()]).consume()
+            mesures += 1
+    driver.close()
+    print("\n== CONTROLE")
+    print("tables mesurees :", mesures)
+    for t, raison in sautees:
+        print("SAUTEE :", t, "->", raison)
+    print("ECRIT dans le graphe" if appliquer else "ESSAI : rien n'a ete ecrit. Relancer avec --appliquer.")
+
+
+if __name__ == "__main__":
+    main()
+
+##### scripts\resume_projet.py  (mentionne : sensible_final, niveau_final, HAS_CONCEPT_LLM, llm_biais_formule, llm_corrige, rule_sensitive, quality_version, date_violations) #####
+"""Resume complet du projet dans resume_projet.txt (LECTURE SEULE).
+
+Ne modifie aucun fichier du depot et n'ecrit rien dans Neo4j.
+Contenu : historique Git, arborescence, debut de chaque script, HANDOVER.md,
+code complet des scripts qui produisent les proprietes "inconnues" du graphe,
+structure du graphe Neo4j (etiquettes, relations, proprietes, exemples),
+comptage des lignes de chaque CSV.
+Le mot de passe Neo4j (variable NEO4J_PASSWORD) est masque dans la sortie.
+
+Usage, depuis le dossier du depot :
+    export NEO4J_PASSWORD='ton_vrai_mot_de_passe'
+    uv run --with neo4j python scripts/resume_projet.py
+Sans NEO4J_PASSWORD, la partie Neo4j est simplement ignoree.
+"""
+import csv, glob, os, re, subprocess
+
+SORTIE = "resume_projet.txt"
+EXCLUS = {".git", "export_lakehouse", "data-eng-lab-synthea", "__pycache__", ".venv", "node_modules"}
+MOTS_CLES = ["sensible_final", "niveau_final", "HAS_CONCEPT_LLM", "llm_biais_formule",
+             "llm_corrige", "rule_sensitive", "quality_version", "date_violations"]
+SECRETS = [s for s in {os.environ.get("NEO4J_PASSWORD", ""), "***"} if s]
+out = []
+
+
+def ecrire(txt=""):
+    for s in SECRETS:
+        txt = txt.replace(s, "***")
+    out.append(txt)
+
+
+def titre(t):
+    ecrire("\n" + "=" * 78)
+    ecrire(t)
+    ecrire("=" * 78)
+
+
+def cmd(args):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=60).stdout.strip()
+    except Exception as e:
+        return f"(erreur : {e})"
+
+
+def lire(chemin, max_lignes=None):
+    try:
+        with open(chemin, encoding="utf-8", errors="replace") as f:
+            lignes = f.read().splitlines()
+    except Exception as e:
+        return [f"(illisible : {e})"]
+    if max_lignes and len(lignes) > max_lignes:
+        return lignes[:max_lignes] + [f"... ({len(lignes) - max_lignes} lignes de plus)"]
+    return lignes
+
+
+# ------------------------------------------------------------------ 1. Git
+titre("1. GIT")
+ecrire(cmd(["git", "branch", "-a"]))
+ecrire(cmd(["git", "log", "--oneline", "-30"]))
+ecrire("--- status ---")
+ecrire(cmd(["git", "status", "--short"]))
+
+# ------------------------------------------------------------------ 2. arborescence
+titre("2. FICHIERS (sans export_lakehouse ni .git)")
+for racine, dossiers, fichiers in os.walk("."):
+    dossiers[:] = sorted(d for d in dossiers if d not in EXCLUS)
+    profondeur = racine.count(os.sep)
+    if profondeur > 2:
+        continue
+    for fi in sorted(fichiers):
+        p = os.path.join(racine, fi)
+        ecrire(f"{p}  ({os.path.getsize(p)} octets)")
+
+# ------------------------------------------------------------------ 3. scripts
+titre("3. SCRIPTS : 14 premieres lignes de chacun")
+scripts = sorted(glob.glob("scripts/*.py") + glob.glob("scripts/*.sh") + glob.glob("dags/*.py"))
+for s in scripts:
+    ecrire(f"\n--- {s} ({len(lire(s))} lignes) ---")
+    for l in lire(s, 14):
+        ecrire("  " + l)
+
+# ------------------------------------------------------------------ 4. scripts "inconnus"
+titre("4. CODE COMPLET des scripts qui mentionnent les proprietes a expliquer")
+trouves = []
+for s in scripts:
+    contenu = "\n".join(lire(s))
+    if any(m in contenu for m in MOTS_CLES):
+        trouves.append((s, [m for m in MOTS_CLES if m in contenu]))
+for s, mots in trouves:
+    ecrire(f"\n##### {s}  (mentionne : {', '.join(mots)}) #####")
+    for l in lire(s, 260):
+        ecrire(l)
+if not trouves:
+    ecrire("Aucun script ne mentionne ces proprietes.")
+
+# ------------------------------------------------------------------ 5. HANDOVER
+titre("5. HANDOVER.md")
+for l in lire("HANDOVER.md", 400):
+    ecrire(l)
+
+# ------------------------------------------------------------------ 6. CSV
+titre("6. CSV (nombre de lignes et en-tete)")
+for c in sorted(glob.glob("*.csv")):
+    try:
+        with open(c, newline="", encoding="utf-8-sig") as f:
+            lignes = list(csv.reader(f, delimiter=";"))
+        ecrire(f"{c} : {len(lignes) - 1} lignes ; colonnes = {lignes[0] if lignes else '?'}")
+    except Exception as e:
+        ecrire(f"{c} : illisible ({e})")
+
+# ------------------------------------------------------------------ 7. Neo4j
+titre("7. NEO4J")
+if not os.environ.get("NEO4J_PASSWORD"):
+    ecrire("NEO4J_PASSWORD non defini : partie ignoree.")
+else:
+    try:
+        from neo4j import GraphDatabase
+        drv = GraphDatabase.driver("bolt://localhost:7687",
+                                   auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+
+        def q(titre_, req, **p):
+            ecrire(f"\n-- {titre_}")
+            try:
+                with drv.session() as s:
+                    for r in s.run(req, **p).data():
+                        ecrire("   " + str(r)[:400])
+            except Exception as e:
+                ecrire(f"   (erreur : {e})")
+
+        q("Noeuds par etiquette", "MATCH (n) UNWIND labels(n) AS l RETURN l, count(*) AS n ORDER BY n DESC")
+        q("Relations par type", "MATCH ()-[r]->() RETURN type(r) AS type, count(*) AS n ORDER BY n DESC")
+        for etiquette in ["LHDataset", "LHColumn", "LHTable", "LHLakeColumn", "Concept",
+                          "LHFile", "LHFormat", "LHDuplicateGroup"]:
+            q(f"Proprietes de {etiquette} (nombre de noeuds qui les portent)",
+              f"MATCH (n:{etiquette}) UNWIND keys(n) AS k RETURN k, count(*) AS n ORDER BY n DESC")
+        q("Concepts", "MATCH (c:Concept) RETURN properties(c) AS c LIMIT 12")
+        q("HAS_CONCEPT par type de noeud source",
+          "MATCH (a)-[r:HAS_CONCEPT]->(c) RETURN labels(a)[0] AS de, count(*) AS n")
+        q("HAS_CONCEPT_LLM par type de noeud source",
+          "MATCH (a)-[r:HAS_CONCEPT_LLM]->(c) RETURN labels(a)[0] AS de, count(*) AS n")
+        q("Exemples HAS_CONCEPT_LLM",
+          "MATCH (a)-[r:HAS_CONCEPT_LLM]->(c) RETURN a.name AS de, properties(r) AS rel, properties(c) AS concept LIMIT 6")
+        q("Sensibilite des colonnes du lakehouse (repartition)",
+          "MATCH (k:LHLakeColumn) RETURN k.rule_sensitive AS regle, k.llm_sensitive AS llm, "
+          "k.sensible_final AS final, k.niveau_final AS niveau, count(*) AS n ORDER BY n DESC LIMIT 25")
+        q("Exemples de colonnes avec niveau_final",
+          "MATCH (t:LHTable)-[:HAS_COLUMN]->(k:LHLakeColumn) WHERE k.niveau_final IS NOT NULL "
+          "RETURN t.name AS t, k.name AS c, k.rule_sensitive AS regle, k.llm_sensitive AS llm, "
+          "k.sensible_final AS final, k.niveau_final AS niveau LIMIT 15")
+        q("Qualite : tables mesurees", "MATCH (t:LHTable) WHERE t.quality_version IS NOT NULL "
+          "RETURN t.quality_version AS version, count(*) AS n, sum(t.date_violations) AS dates")
+        q("Exemple de table complete", "MATCH (t:LHTable {name:'synthea.patients'}) RETURN properties(t) AS t")
+        q("Exemple de colonne complete", "MATCH (k:LHLakeColumn {name:'SSN'}) RETURN properties(k) AS k LIMIT 1")
+        drv.close()
+    except Exception as e:
+        ecrire(f"Connexion Neo4j impossible : {e}")
+
+with open(SORTIE, "w", encoding="utf-8") as f:
+    f.write("\n".join(out) + "\n")
+print(f"{SORTIE} ecrit : {len(out)} lignes, {os.path.getsize(SORTIE) // 1024} Ko")
+print("Relis-le rapidement avant de l'envoyer : le mot de passe Neo4j est masque, "
+      "mais verifie qu'aucun autre secret n'apparait.")
+
+##### scripts\run_llm.sh  (mentionne : HAS_CONCEPT_LLM) #####
+#!/bin/bash
+# Enchaine les etapes LLM. Usage : export NEO4J_PASSWORD='...' puis bash scripts/run_llm.sh
+set -u
+cd "$(dirname "$0")/.."
+if [ -z "${NEO4J_PASSWORD:-}" ]; then echo "NEO4J_PASSWORD non defini"; exit 1; fi
+if ! curl -s http://localhost:11434/api/tags > /dev/null; then echo "Ollama ne repond pas : ouvre Ollama"; exit 1; fi
+export OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8
+step() { echo; echo "=== $1"; }
+step "0. Sauvegarde du graphe avant LLM"
+uv run --no-project --with neo4j python scripts/export_graph_full.py
+cp data/graph_full.json data/graph_full_avant_llm.json
+step "1. Concepts par LLM (29 tables)"
+uv run --no-project --with neo4j python scripts/concepts_llm.py | sed -n '/== COMPARAISON/,$p'
+step "2. Concept patients (essai cible)"
+uv run --no-project --with neo4j python scripts/concepts_llm_patients.py
+step "3. Colonnes sensibles par niveaux (239 colonnes)"
+uv run --no-project --with neo4j python scripts/colonnes_llm_v2.py | sed -n '/== COMPARAISON/,$p'
+step "4. Mesures apres execution"
+uv run --no-project --with neo4j python - << 'PY'
+import os
+from neo4j import GraphDatabase
+d = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
+with d.session() as s:
+    r = s.run("MATCH (t:LHTable)-[:HAS_CONCEPT]->(c1), (t)-[:HAS_CONCEPT_LLM]->(c2) "
+              "RETURN count(t) AS n, sum(CASE WHEN c1=c2 THEN 1 ELSE 0 END) AS a").single()
+    print(f"concepts : accord {r['a']}/{r['n']} (avant : 22/29)")
+    for ref in ("niveau", "niveau_revu"):
+        r = s.run(f"MATCH (k:LHLakeColumn) WHERE k.llm_niveau IN ['direct','quasi'] "
+                  f"RETURN count(*) AS m, sum(CASE WHEN k.{ref} IN ['direct','quasi'] THEN 1 ELSE 0 END) AS j").single()
+        print(f"colonnes {ref} : {r['j']} justes sur {r['m']} marquages (avant : 28/63 et 37/63)")
+    print("invalides :", s.run("MATCH (k:LHLakeColumn) WHERE k.llm_niveau IS NULL RETURN count(k) AS n").single()["n"], "(avant : 5)")
+d.close()
+PY
+step "5. Export du graphe apres LLM"
+uv run --no-project --with neo4j python scripts/export_graph_full.py
+
+==============================================================================
+5. HANDOVER.md
+==============================================================================
+# Projet : modele d'annotation intelligent oriente graphe pour Data Lakehouse
+
+## Etat final
+- Lakehouse : 30 tables Iceberg dans MinIO (23 Silver, 6 Gold, 1 table de demonstration demo.versions).
+  Comptages Bronze = Silver : 0 ecart sur 19 controles. Controle global : 22/22.
+- Corrections : Gold DNA, 4 tables FHIR aplaties (Patient, Condition, Observation, Encounter),
+  ZIP corrige en texte (patients, payers), versionnement Iceberg demontre sur demo.versions.
+- Catalogue : data/metadata/synthea_metadata.json (38 jeux du brut) et schemas_lakehouse.csv (30 tables, 241 colonnes).
+- Graphe Neo4j : 986 noeuds, 1382 relations (data/graph_full.json).
+  Brut : LHDataset 38, LHColumn 429, LHFile 235, LHFormat 4, LHDuplicateGroup 4.
+  Lakehouse : LHTable 29, LHLakeColumn 239, Concept 8.
+  Relations : 45 DISCOVERED_REFERENCE (rappel 20/22, precision 20/20), DERIVED_FROM (lignage brut -> Silver -> Gold),
+  33 REFERENCES_TABLE (32 paires, toutes retrouvees par redecouverte sur Silver ; en plus fhir_patient -> patients), HAS_CONCEPT (regle), HAS_CONCEPT_LLM (llama3.2).
+
+## Partie LLM (llama3.2 local, noms de tables et colonnes seulement)
+- Descriptions : 29 tables, 3 corrigees a la main (llm_corrige = manuel). 27/29 commencent par deux formules
+  identiques. Origine exacte du script non etablie.
+- Concepts (liste fermee de 8) : accord regle/LLM 22/29 (76 %), accord et non precision.
+  Verdicts : 4 llm_faux (encounters, organizations, providers, patients), 3 ambigu (supplies, fhir_resources, gold.fhir_par_type).
+  patients : concept LLM obtenu au 3e essai cible (concepts_llm_patients.py) = Donnees brutes FHIR (verdict llm_faux).
+- Colonnes sensibles (239), colonnes_llm.py (oui/non, 83 marquages) et colonnes_llm_v2.py (4 niveaux) :
+  v2 : 63 marquages direct ou quasi, 5 reponses invalides sur 239.
+  Reference provisoire (regle de noms) : rappel 28/32 (88 %), precision 28/63 (44 %).
+  Reference revisee (11 colonnes corrigees apres avoir vu les resultats) : rappel 37/41 (90 %), precision 37/63 (59 %).
+  Variante : en excluant les cles de jointure du denominateur, precision 37/50 (74 %).
+  Proprietes : niveau (provisoire), niveau_revu, llm_niveau, sensible_final, niveau_final.
+- Reserves : reference non validee par l'encadrant, revision par une seule personne apres coup,
+  niveau direct sous-estime (nom, prenom, permis, passeport classes quasi), modele de 3 milliards de parametres.
+
+## Limites
+- Echantillon reduit (60 FHIR, 10 DICOM), donnees synthetiques tres propres.
+- FHIR aplati sur 4 types sur 20 ; fhir_encounter.type_text vide ; dates FHIR en texte.
+- Relations decouvertes sur le brut puis verifiees sur Silver (verifier_liens_silver.py : 32/32 retrouvees).
+- Completude = comptage des null seulement.
+- Airflow et run_all.sh jamais executes de bout en bout.
+- export_lakehouse/ contient d'anciens Parquet de patients et payers (avant correction du ZIP) :
+  le fichier courant est celui dont ZIP est VARCHAR, sinon patients apparait en double (7078 lignes au lieu de 3539).
+
+## Recreer le projet
+1. MinIO (Docker), buckets landing et lakehouse.
+2. Bronze : zip Drive ou scripts/transfer_synthea_to_minio.py.
+3. Silver et Gold : uv run --no-project --with boto3 python scripts/lakehouse_io.py import
+4. Graphe : export NEO4J_PASSWORD='...' puis scripts/import_graph_full.py (986 noeuds, 1382 relations).
+5. LLM (optionnel) : ollama pull llama3.2 ; annoter_llm.py, concepts_llm.py, colonnes_llm_v2.py.
+6. Controle : scripts/verif_globale.py.
+
+## Pieges
+- Ollama : num_ctx 1024 ; sans exemple ou format impose, llama3.2 repond {}.
+- Disque presque plein : verifier l'espace avant Spark ou Ollama.
+- Ne jamais mettre infra/.env ni le mot de passe Neo4j dans un fichier du depot.
+
+## Qualite v2 (scripts/qualite_v2.py, mesuree sur les Parquet Silver)
+- 22 tables mesurees (supplies vide). patients et payers : seul le Parquet courant (ZIP en texte) est lu.
+- Proprietes : distinct_count, duplicate_values, unique_all, negative_values (colonnes), date_violations, quality_version (tables).
+- Dates incoherentes : 70 (medications, STOP < START), confirmees sur Silver comme sur le brut.
+- Valeurs negatives : 0 dans les colonnes de couts detectees par nom (COST, COVERAGE, EXPENSES, INCOME, QUANTITY, AMOUNT).
+- Limites : detection par nom de colonne ; dates en texte ignorees (devices, FHIR) ; sur payers (10 lignes) presque toutes les colonnes sortent uniques, seul Id est une vraie cle.
+
+## Notes des 38 descriptions (relues, une seule personne)
+- v1 (exemple medical) : oui=30 partiel=7 non=1 (79 %). v2 (exemple boutique) : oui=25 partiel=10 non=3 (66 %).
+- Relecture limitee aux lignes non "oui" ; notes fondees sur les noms de colonnes, pas sur les valeurs.
+
+==============================================================================
+6. CSV (nombre de lignes et en-tete)
+==============================================================================
+annotations_colonnes.csv : 429 lignes ; colonnes = ['jeu', 'colonne', 'description', 'sensible', 'correct (oui/partiel/non)']
+annotations_colonnes_lakehouse.csv : 239 lignes ; colonnes = ['table', 'couche', 'colonne', 'type', 'description', 'sensible', 'correct (oui/partiel/non)']
+annotations_concepts.csv : 38 lignes ; colonnes = ['jeu', 'domaine', 'concepts', 'correct (oui/partiel/non)']
+annotations_concepts_v2.csv : 38 lignes ; colonnes = ['jeu', 'domaine', 'concepts', 'domaine_correct (oui/non)', 'concepts_corrects (oui/partiel/non)']
+annotations_concepts_v3.csv : 3 lignes ; colonnes = ['jeu', 'domaine', 'concepts', 'domaine_correct (oui/non)', 'concepts_corrects (oui/partiel/non)']
+annotations_ctx.csv : 25 lignes ; colonnes = ['jeu', 'colonne', 'sensible_ctx', 'raisonnement']
+annotations_eval.csv : 38 lignes ; colonnes = ['jeu', 'colonnes', 'desc_v1', 'desc_v2', 'v1_correct', 'v2_correct']
+annotations_gold_v2.csv : 18 lignes ; colonnes = ['table', 'element', 'description_v1', 'description_v2', 'reference_code', 'correct_v1', 'correct_v2']
+annotations_gold_v2.sauvegarde.csv : 18 lignes ; colonnes = ['table', 'element', 'description_v1', 'description_v2', 'reference_code', 'correct_v1', 'correct_v2']
+annotations_llm.csv : 38 lignes ; colonnes = ['jeu', 'description', 'mots_cles', 'sensibles', 'colonnes_inventees', 'correct (oui/non)']
+annotations_llm_v1.csv : 38 lignes ; colonnes = ['jeu', 'description', 'mots_cles', 'sensibles', 'colonnes_inventees', 'correct (oui/non)']
+annotations_llm_wissal_relance.csv : 38 lignes ; colonnes = ['jeu', 'description', 'mots_cles', 'sensibles', 'colonnes_inventees', 'correct (oui/non)']
+annotations_tables_lakehouse.csv : 29 lignes ; colonnes = ['table', 'couche', 'description', 'mots_cles', 'reference_code', 'correct (oui/partiel/non)']
+annotations_tables_lakehouse.sauvegarde.csv : 29 lignes ; colonnes = ['table', 'couche', 'description', 'mots_cles', 'reference_code', 'correct (oui/partiel/non)']
+annotations_tables_lakehouse.sauvegarde2.csv : 29 lignes ; colonnes = ['table', 'couche', 'description', 'mots_cles', 'reference_code', 'correct (oui/partiel/non)']
+echantillon_colonnes_notation.avant_correction.csv : 30 lignes ; colonnes = ['table', 'couche', 'colonne', 'type', 'description', 'sensible', 'correct (oui/partiel/non)']
+echantillon_colonnes_notation.csv : 30 lignes ; colonnes = ['table', 'couche', 'colonne', 'type', 'description', 'sensible', 'correct (oui/partiel/non)']
+echantillon_colonnes_notation.sauvegarde.csv : 30 lignes ; colonnes = ['table', 'couche', 'colonne', 'type', 'description', 'sensible', 'correct (oui/partiel/non)']
+echantillon_notation.csv : 29 lignes ; colonnes = ['synthea.conditions', 'silver', 'STOP', 'date', 'La colonne STOP contient les dates de fin des conditions médicales.', 'non', '']
+notation_wissal_vierge.csv : illisible ('utf-8' codec can't decode byte 0xe9 in position 100: invalid continuation byte)
+schemas_lakehouse.csv : 241 lignes ; colonnes = ['table,colonne,type']
+
+==============================================================================
+7. NEO4J
+==============================================================================
+
+-- Noeuds par etiquette
+   {'l': 'LHColumn', 'n': 429}
+   {'l': 'LHLakeColumn', 'n': 239}
+   {'l': 'LHFile', 'n': 235}
+   {'l': 'LHDataset', 'n': 38}
+   {'l': 'LHTable', 'n': 29}
+   {'l': 'Concept', 'n': 8}
+   {'l': 'LHFormat', 'n': 4}
+   {'l': 'LHDuplicateGroup', 'n': 4}
+
+-- Relations par type
+   {'type': 'HAS_COLUMN', 'n': 668}
+   {'type': 'HAS_FILE', 'n': 235}
+   {'type': 'IN_DUPLICATE_GROUP', 'n': 235}
+   {'type': 'DERIVED_FROM', 'n': 48}
+   {'type': 'DISCOVERED_REFERENCE', 'n': 45}
+   {'type': 'HAS_FORMAT', 'n': 38}
+   {'type': 'REFERENCES_TABLE', 'n': 33}
+   {'type': 'HAS_CONCEPT', 'n': 29}
+   {'type': 'HAS_CONCEPT_LLM', 'n': 29}
+   {'type': 'REFERENCES', 'n': 22}
+
+-- Proprietes de LHDataset (nombre de noeuds qui les portent)
+   {'k': 'name', 'n': 38}
+   {'k': 'completude_pct', 'n': 38}
+   {'k': 'llm_description', 'n': 38}
+   {'k': 'llm_keywords', 'n': 38}
+   {'k': 'llm_sensitive', 'n': 38}
+   {'k': 'llm_model', 'n': 38}
+   {'k': 'llm_description_v1', 'n': 38}
+   {'k': 'llm_keywords_v1', 'n': 38}
+   {'k': 'llm_sensitive_v1', 'n': 38}
+   {'k': 'table', 'n': 18}
+   {'k': 'rows', 'n': 18}
+   {'k': 'invalid_date_ranges', 'n': 16}
+
+-- Proprietes de LHColumn (nombre de noeuds qui les portent)
+   {'k': 'name', 'n': 429}
+   {'k': 'id', 'n': 429}
+   {'k': 'missing_pct', 'n': 429}
+   {'k': 'type', 'n': 429}
+   {'k': 'llm_description', 'n': 429}
+   {'k': 'llm_sensitive', 'n': 429}
+   {'k': 'llm_model', 'n': 429}
+   {'k': 'llm_source', 'n': 429}
+   {'k': 'distinct_values', 'n': 168}
+   {'k': 'is_unique', 'n': 168}
+   {'k': 'max_length', 'n': 168}
+   {'k': 'sensitive', 'n': 168}
+   {'k': 'min_length', 'n': 161}
+   {'k': 'is_key', 'n': 7}
+   {'k': 'duplicates', 'n': 7}
+
+-- Proprietes de LHTable (nombre de noeuds qui les portent)
+   {'k': 'name', 'n': 29}
+   {'k': 'llm_description', 'n': 29}
+   {'k': 'llm_keywords', 'n': 29}
+   {'k': 'llm_model', 'n': 29}
+   {'k': 'layer', 'n': 29}
+   {'k': 'n_columns', 'n': 29}
+   {'k': 'path', 'n': 29}
+   {'k': 'llm_source', 'n': 29}
+   {'k': 'llm_biais_formule', 'n': 27}
+   {'k': 'rows', 'n': 22}
+   {'k': 'completude_pct', 'n': 22}
+   {'k': 'date_violations', 'n': 22}
+   {'k': 'quality_version', 'n': 22}
+   {'k': 'llm_description_v1', 'n': 6}
+   {'k': 'llm_keywords_v1', 'n': 6}
+   {'k': 'llm_prompt_version', 'n': 6}
+   {'k': 'llm_corrige', 'n': 3}
+
+-- Proprietes de LHLakeColumn (nombre de noeuds qui les portent)
+   {'k': 'name', 'n': 239}
+   {'k': 'id', 'n': 239}
+   {'k': 'type', 'n': 239}
+   {'k': 'llm_description', 'n': 239}
+   {'k': 'llm_sensitive', 'n': 239}
+   {'k': 'llm_model', 'n': 239}
+   {'k': 'llm_source', 'n': 239}
+   {'k': 'rule_sensitive', 'n': 239}
+   {'k': 'sensible_combine', 'n': 239}
+   {'k': 'niveau', 'n': 239}
+   {'k': 'sensible_final', 'n': 239}
+   {'k': 'niveau_revu', 'n': 239}
+   {'k': 'niveau_final', 'n': 239}
+   {'k': 'llm_niveau', 'n': 234}
+   {'k': 'llm_sensitive_v2', 'n': 234}
+   {'k': 'missing_pct', 'n': 221}
+   {'k': 'distinct_count', 'n': 221}
+   {'k': 'unique_all', 'n': 221}
+   {'k': 'duplicate_values', 'n': 221}
+   {'k': 'negative_values', 'n': 13}
+   {'k': 'llm_description_v1', 'n': 12}
+   {'k': 'llm_prompt_version', 'n': 12}
+   {'k': 'revu_par', 'n': 11}
+
+-- Proprietes de Concept (nombre de noeuds qui les portent)
+   {'k': 'name', 'n': 8}
+   {'k': 'source', 'n': 8}
+
+-- Proprietes de LHFile (nombre de noeuds qui les portent)
+   {'k': 'name', 'n': 235}
+   {'k': 'key', 'n': 235}
+
+-- Proprietes de LHFormat (nombre de noeuds qui les portent)
+   {'k': 'name', 'n': 4}
+
+-- Proprietes de LHDuplicateGroup (nombre de noeuds qui les portent)
+   {'k': 'id', 'n': 4}
+   {'k': 'size', 'n': 4}
+
+-- Concepts
+   {'c': {'name': 'Demographie', 'source': 'liste fermee'}}
+   {'c': {'name': 'Soins cliniques', 'source': 'liste fermee'}}
+   {'c': {'name': 'Medicaments', 'source': 'liste fermee'}}
+   {'c': {'name': 'Facturation et assurance', 'source': 'liste fermee'}}
+   {'c': {'name': 'Organisation', 'source': 'liste fermee'}}
+   {'c': {'name': 'Genomique', 'source': 'liste fermee'}}
+   {'c': {'name': 'Imagerie', 'source': 'liste fermee'}}
+   {'c': {'name': 'Donnees brutes FHIR', 'source': 'liste fermee'}}
+
+-- HAS_CONCEPT par type de noeud source
+   {'de': 'LHTable', 'n': 29}
+
+-- HAS_CONCEPT_LLM par type de noeud source
+   {'de': 'LHTable', 'n': 29}
+
+-- Exemples HAS_CONCEPT_LLM
+   {'de': 'gold.dicom_par_modalite', 'rel': {'model': 'llama3.2:latest', 'source': 'llm'}, 'concept': {'name': 'Imagerie', 'source': 'liste fermee'}}
+   {'de': 'gold.dna_par_gravite', 'rel': {'model': 'llama3.2:latest', 'source': 'llm'}, 'concept': {'name': 'Genomique', 'source': 'liste fermee'}}
+   {'de': 'gold.encounters_par_classe', 'rel': {'model': 'llama3.2:latest', 'source': 'llm'}, 'concept': {'name': 'Soins cliniques', 'source': 'liste fermee'}}
+   {'de': 'gold.fhir_par_type', 'rel': {'verdict': 'ambigu', 'model': 'llama3.2:latest', 'source': 'llm'}, 'concept': {'name': 'Soins cliniques', 'source': 'liste fermee'}}
+   {'de': 'gold.patients_par_genre', 'rel': {'model': 'llama3.2:latest', 'source': 'llm'}, 'concept': {'name': 'Soins cliniques', 'source': 'liste fermee'}}
+   {'de': 'gold.top_conditions', 'rel': {'model': 'llama3.2:latest', 'source': 'llm'}, 'concept': {'name': 'Soins cliniques', 'source': 'liste fermee'}}
+
+-- Sensibilite des colonnes du lakehouse (repartition)
+   {'regle': False, 'llm': False, 'final': False, 'niveau': 'cle', 'n': 82}
+   {'regle': False, 'llm': False, 'final': False, 'niveau': 'non', 'n': 52}
+   {'regle': False, 'llm': True, 'final': False, 'niveau': 'cle', 'n': 25}
+   {'regle': False, 'llm': True, 'final': True, 'niveau': 'direct', 'n': 15}
+   {'regle': False, 'llm': True, 'final': True, 'niveau': 'quasi', 'n': 14}
+   {'regle': False, 'llm': True, 'final': False, 'niveau': 'non', 'n': 13}
+   {'regle': False, 'llm': False, 'final': True, 'niveau': 'quasi', 'n': 11}
+   {'regle': True, 'llm': True, 'final': True, 'niveau': 'quasi', 'n': 8}
+   {'regle': False, 'llm': False, 'final': True, 'niveau': 'direct', 'n': 4}
+   {'regle': True, 'llm': False, 'final': True, 'niveau': 'direct', 'n': 4}
+   {'regle': True, 'llm': True, 'final': True, 'niveau': 'direct', 'n': 4}
+   {'regle': True, 'llm': False, 'final': True, 'niveau': 'quasi', 'n': 3}
+   {'regle': True, 'llm': True, 'final': True, 'niveau': 'non', 'n': 3}
+   {'regle': True, 'llm': True, 'final': True, 'niveau': 'cle', 'n': 1}
+
+-- Exemples de colonnes avec niveau_final
+   {'t': 'gold.dicom_par_modalite', 'c': 'Modality', 'regle': False, 'llm': False, 'final': False, 'niveau': 'cle'}
+   {'t': 'gold.dicom_par_modalite', 'c': 'nb_images', 'regle': False, 'llm': False, 'final': False, 'niveau': 'non'}
+   {'t': 'gold.dna_par_gravite', 'c': 'gravite', 'regle': False, 'llm': False, 'final': False, 'niveau': 'cle'}
+   {'t': 'gold.dna_par_gravite', 'c': 'nb_variants', 'regle': False, 'llm': False, 'final': False, 'niveau': 'cle'}
+   {'t': 'gold.encounters_par_classe', 'c': 'classe', 'regle': False, 'llm': False, 'final': False, 'niveau': 'non'}
+   {'t': 'gold.encounters_par_classe', 'c': 'nb', 'regle': False, 'llm': False, 'final': False, 'niveau': 'non'}
+   {'t': 'gold.fhir_par_type', 'c': 'resource_type', 'regle': False, 'llm': True, 'final': False, 'niveau': 'cle'}
+   {'t': 'gold.fhir_par_type', 'c': 'nb', 'regle': False, 'llm': True, 'final': False, 'niveau': 'cle'}
+   {'t': 'gold.patients_par_genre', 'c': 'genre', 'regle': False, 'llm': False, 'final': False, 'niveau': 'cle'}
+   {'t': 'gold.patients_par_genre', 'c': 'nb_patients', 'regle': False, 'llm': False, 'final': False, 'niveau': 'cle'}
+   {'t': 'gold.top_conditions', 'c': 'condition', 'regle': False, 'llm': False, 'final': False, 'niveau': 'cle'}
+   {'t': 'gold.top_conditions', 'c': 'nb', 'regle': False, 'llm': False, 'final': False, 'niveau': 'cle'}
+   {'t': 'synthea.allergies', 'c': 'START', 'regle': False, 'llm': True, 'final': False, 'niveau': 'cle'}
+   {'t': 'synthea.allergies', 'c': 'STOP', 'regle': False, 'llm': True, 'final': False, 'niveau': 'cle'}
+   {'t': 'synthea.allergies', 'c': 'PATIENT', 'regle': False, 'llm': True, 'final': True, 'niveau': 'direct'}
+
+-- Qualite : tables mesurees
+   {'version': 'v2', 'n': 22, 'dates': 70}
+
+-- Exemple de table complete
+   {'t': {'llm_model': 'llama3.2:latest', 'date_violations': 0, 'llm_description': 'Table contenant des informations sur les patients, notamment leurs données personnelles, leur santé et leurs coûts de santé.', 'completude_pct': 88.62, 'rows': 3539, 'layer': 'silver', 'path': 's3a://lakehouse/lake/warehouse/synthea/patients', 'llm_source': 'llm (modèle et script à confirmer)', 'name': 'synthea.patien
+
+-- Exemple de colonne complete
+   {'k': {'llm_model': 'llama3.2:latest', 'rule_sensitive': True, 'unique_all': False, 'llm_description': 'La colonne SSN contient uniquement des numéros de sécurité sociale, qui sont des identifiants uniques attribués aux citoyens américains.', 'niveau_final': 'direct', 'missing_pct': 0.0, 'niveau_revu': 'direct', 'type': 'string', 'distinct_count': 3532, 'niveau': 'direct', 'llm_niveau': 'direct', 
