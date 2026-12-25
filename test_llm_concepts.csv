@@ -1,0 +1,30 @@
+﻿table;regle;A_noms;B_metadonnees
+gold.dicom_par_modalite;Imagerie;Imagerie;Imagerie
+gold.dna_par_gravite;Genomique;Genomique;Genomique
+gold.encounters_par_classe;Soins cliniques;Soins cliniques;Soins cliniques
+gold.fhir_par_type;Donnees brutes FHIR;Soins cliniques;Soins cliniques
+gold.patients_par_genre;Soins cliniques;Soins cliniques;Soins cliniques
+gold.top_conditions;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.allergies;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.careplans;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.conditions;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.devices;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.dicom_metadata;Imagerie;Imagerie;Imagerie
+synthea.dna_variants;Genomique;Genomique;Genomique
+synthea.encounters;Soins cliniques;Facturation et assurance;Facturation et assurance
+synthea.fhir_condition;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.fhir_encounter;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.fhir_observation;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.fhir_patient;Demographie;invalide;invalide
+synthea.fhir_resources;Donnees brutes FHIR;Soins cliniques;Soins cliniques
+synthea.imaging_studies;Imagerie;Imagerie;Imagerie
+synthea.immunizations;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.medications;Medicaments;Medicaments;Medicaments
+synthea.observations;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.organizations;Organisation;Soins cliniques;Organisation
+synthea.patients;Demographie;invalide;Demographie
+synthea.payer_transitions;Facturation et assurance;Facturation et assurance;Soins cliniques
+synthea.payers;Facturation et assurance;Facturation et assurance;invalide
+synthea.procedures;Soins cliniques;Soins cliniques;Soins cliniques
+synthea.providers;Organisation;Donnees brutes FHIR;Soins cliniques
+synthea.supplies;Medicaments;Soins cliniques;Soins cliniques
